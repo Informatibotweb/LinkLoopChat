@@ -2010,7 +2010,6 @@
         <button class="chip" data-tipo="video">🎥 Video</button>
         <button class="chip" data-tipo="audio">🎙 Audio</button>
         <button class="chip" data-tipo="file">📄 Documenti</button>
-        <button class="chip active" data-miei="1" id="drive-miei-chip" style="margin-left:auto">★ Solo i miei</button>
       </div>
       <div class="drive-grid" id="drive-grid"></div>
     </div>
@@ -2038,7 +2037,7 @@
     let contatti = [];        // usernames dei miei contatti
     let visti = {};           // stato letto: { keyChat: { id, at } }
     let lista = [];           // conversazioni renderizzabili
-    let listaAnimata = false;
+    let listaAnimata = true;   // la lista NON ha animazioni d'ingresso: la pagina resta sempre statica
     let presenze = {};        // { username: { online, at } }
     let typingMap = {};       // { username: { chat, at } }
     let rispostaA = null;     // messaggio a cui sto rispondendo
@@ -2072,7 +2071,6 @@
     let msgsServerCache = [];
     let driveItems = null;
     let driveFiltro = 'tutti';
-    let driveSoloMiei = true;
     let risultatiRicerca = [];
     let indiceRicerca = -1;
     let gruppi = [];           // groups.json (cache): [{id, nome, membri, creato_da, creato_il}]
@@ -2491,11 +2489,22 @@
       return rec.p;
     }
 
+    /* URL risolto in modo SINCRONO: le immagini già note vengono scritte subito
+       nel markup, così ogni ricostruzione del DOM le mostra istantanee (niente
+       più "comparse" progressive = l'animazione di caricamento sparita) */
+    function fotoRisolta(url) {
+      if (!url) return '';
+      if (/^https?:\/\//i.test(url) && url.indexOf(API_BASE) !== 0) return url;   // Cloudinary: dirette dal CDN
+      const rec = fotoCache.get(url);
+      return (rec && rec.u) ? rec.u : '';
+    }
+
     /* assegna la sorgente a tutte le immagini/audio/video di un contenitore */
     function risolviImmagini(root) {
       const nodi = (root || document).querySelectorAll('[data-foto]');
       nodi.forEach(el => {
         if (el.dataset.risolto === '1') return;
+        if (el.getAttribute('src')) { el.dataset.risolto = '1'; return; }   // src già nel markup: non si tocca
         el.dataset.risolto = '1';
         const url = el.dataset.foto;
         scaricaFoto(url).then(u => {
@@ -2519,8 +2528,13 @@
       const nome = acc ? (acc.username || '') : String(rif || '');
       const url = urlFoto(acc);
       const iniNome = (acc && acc.nome) ? acc.nome : nome;
+      // se l'URL è già risolto lo scrivo subito nel src: nessun "pop" di comparsa
+      const risolta = fotoRisolta(url);
+      const img = !url ? '' : (risolta
+        ? `<img class="ph" src="${esc(risolta)}" data-foto="${esc(url)}" alt="">`
+        : `<img class="ph avatar-ph" data-foto="${esc(url)}" alt="">`);
       return `<span class="avatar ${cls}" style="--h:${hue(nome)}">` +
-        (url ? `<img class="ph avatar-ph" data-foto="${esc(url)}" alt="">` : '') +
+        img +
         `<span class="ini">${iniziali(iniNome)}</span>` +
         (online ? '<span class="dot"></span>' : '') +
         `</span>`;
@@ -3396,10 +3410,12 @@
       if (!Array.isArray(media) || !media.length) return '';
       return media.map(a => {
         const url = esc(a.url || '');
+        const ris = fotoRisolta(a.url || '');   // già risolta → src subito nel markup, niente comparsa
+        const src = ris ? ` src="${esc(ris)}" data-foto="${url}"` : ` data-foto="${url}"`;
         const nome = esc(a.orig || a.name || 'file');
-        if (a.type === 'image') return `<span class="m-imgwrap" data-zoom="${url}"><img class="m-media" data-foto="${url}" alt="${nome}"></span>`;
-        if (a.type === 'video') return `<video class="m-media" data-foto="${url}" controls preload="metadata" playsinline></video>`;
-        if (a.type === 'audio') return `<div class="m-audio"><span class="m-ico">🎵</span><audio controls preload="metadata" data-foto="${url}"></audio></div>`;
+        if (a.type === 'image') return `<span class="m-imgwrap" data-zoom="${url}"><img class="m-media"${src} alt="${nome}"></span>`;
+        if (a.type === 'video') return `<video class="m-media"${src} controls preload="metadata" playsinline></video>`;
+        if (a.type === 'audio') return `<div class="m-audio"><span class="m-ico">🎵</span><audio controls preload="metadata"${src}></audio></div>`;
         return `<a class="m-file" href="${url}" data-dl="${url}" data-nome="${nome}" download><span class="m-ico">📄</span><span class="m-fname">${nome}</span><span class="m-fsize">${fmtSize(a.size)}</span></a>`;
       }).join('');
     }
@@ -3496,7 +3512,7 @@
         </button>`;
 
       const corpo = (stato === 'upload') ? `
-        <span class="upload-name">📤 ${esc((m._upload && m._upload.nome) || 'File')}${m._upload && m._upload.tot > 1 ? ` (${m._upload.idx || 1}/${m._upload.tot})` : ''} · ${m._upload ? m._upload.pct : 0}%</span>
+        <span class="upload-name">📤 ${esc((m._upload && m._upload.nome) || 'File')}${m._upload && m._upload.tot > 1 ? ` (${m._upload.tot} file)` : ''} · ${m._upload ? m._upload.pct : 0}%</span>
         <div class="m-prog"><i style="width:${m._upload ? m._upload.pct : 0}%"></i></div>
         ${m.text ? `<span class="text">${linkifica(esc(m.text))}</span>` : ''}` : soloEmoji ? `
         <span class="big-emo" title="Tocca per farla scoppiare">${esc(txtCrudo)}</span>` : `
@@ -3880,33 +3896,40 @@
       return uploadServer(file, onProgress);
     }
 
-    /* foto grande → ridimensionata sul dispositivo PRIMA dell'invio:
-       l'upload schizza (poche decine di KB invece di decine di MB) e a schermo non si nota */
-    const SOGLIA_FOTO = 2.5 * 1024 * 1024;   // sotto questa soglia si manda l'originale
-    const MAX_FOTO_INVIO = 2560;             // lato lungo massimo (più che sufficiente in chat)
+    /* foto → ottimizzata sul dispositivo PRIMA dell'invio: l'upload schizza
+       (poche decine di KB invece di decine di MB), a schermo non si nota.
+       Si interviene se il lato è troppo lungo OPPURE il peso è eccessivo;
+       png e webp restano nel formato (trasparenza intatta), il resto jpeg leggero. */
+    const SOGLIA_FOTO = 2 * 1024 * 1024;   // sotto questa soglia e dentro il limite di lato: originale intatto
+    const MAX_FOTO_INVIO = 1920;           // lato lungo massimo (le bolle mostrano ~330px: più che sufficiente)
     function ridimensionaFoto(file) {
       return new Promise((resolve) => {
         try {
           if (!file || !file.type || !file.type.startsWith('image/')) { resolve(file); return; }
-          if (file.type === 'image/gif' || file.size <= SOGLIA_FOTO) { resolve(file); return; }   // gif e foto piccole: intatte
+          if (file.type === 'image/gif') { resolve(file); return; }   // gif animate: intatte
           const url = URL.createObjectURL(file);
           const img = new Image();
           img.onload = () => {
             URL.revokeObjectURL(url);
             try {
               const lato = Math.max(img.naturalWidth || 0, img.naturalHeight || 0);
-              if (!lato || lato <= MAX_FOTO_INVIO) { resolve(file); return; }   // già compatta
-              const k = MAX_FOTO_INVIO / lato;
+              if (!lato || (lato <= MAX_FOTO_INVIO && file.size <= SOGLIA_FOTO)) {
+                resolve(file);   // già compatta: si manda l'originale
+                return;
+              }
+              const k = Math.min(1, MAX_FOTO_INVIO / lato);
               const w = Math.max(1, Math.round((img.naturalWidth || 1) * k));
               const h = Math.max(1, Math.round((img.naturalHeight || 1) * k));
               const cv = document.createElement('canvas');
               cv.width = w; cv.height = h;
               cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              const mime = (file.type === 'image/png' || file.type === 'image/webp') ? file.type : 'image/jpeg';
+              const est = mime === 'image/jpeg' ? 'jpg' : (mime === 'image/webp' ? 'webp' : 'png');
               cv.toBlob(b => {
                 if (b && b.size && b.size < file.size) {
-                  resolve(new File([b], String(file.name || 'foto').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
+                  resolve(new File([b], String(file.name || 'foto').replace(/\.\w+$/, '') + '.' + est, { type: mime, lastModified: Date.now() }));
                 } else resolve(file);
-              }, 'image/jpeg', 0.86);
+              }, mime, mime === 'image/jpeg' ? 0.82 : undefined);
             } catch { resolve(file); }
           };
           img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
@@ -4020,7 +4043,7 @@
       const u = m._upload || {};
       if (barra) barra.style.width = (u.pct || 0) + '%';
       if (etichetta) {
-        etichetta.textContent = `📤 ${u.nome || 'File'}${u.tot > 1 ? ` (${u.idx || 1}/${u.tot})` : ''} · ${u.pct || 0}%`;
+        etichetta.textContent = `📤 ${u.nome || 'File'}${u.tot > 1 ? ` (${u.tot} file)` : ''} · ${u.pct || 0}%`;
       }
     }
 
@@ -4048,7 +4071,7 @@
         timestamp: new Date().toISOString(),
         chat: key,
         _state: 'upload',
-        _upload: { nome: validi[0].name, tot: validi.length, pct: 0, idx: 1 }
+        _upload: { nome: validi.length > 1 ? validi.length + ' file' : validi[0].name, tot: validi.length, pct: 0, idx: 1 }
       };
       if (rispostaA && rispostaA.id) placeholder.reply = { id: rispostaA.id, from: rispostaA.from, text: rispostaA.text };
       pending.push(placeholder);
@@ -4060,19 +4083,29 @@
       inUpload = true;
       const media = [];
       let falliti = 0;
-      for (let i = 0; i < validi.length; i++) {
-        // le foto grandi vengono compresse sul dispositivo: invio fulmine, risultato identico a schermo
-        const f = tipoMedia(validi[i]) === 'image' ? await ridimensionaFoto(validi[i]) : validi[i];
-        placeholder._upload = { nome: f.name, tot: validi.length, pct: 0, idx: i + 1 };
+      // TUTTI I FILE IN PARALLELO: 5 allegati costano come UNO solo — ogni file si
+      // comprime sul dispositivo mentre gli altri sono già in volo, e la barra
+      // mostra l'avanzamento complessivo pesato per dimensione
+      const pesi = validi.map(f => Math.max(1, f.size));
+      const totPesi = pesi.reduce((a, b) => a + b, 0);
+      const pctFile = validi.map(() => 0);
+      const aggPct = () => {
+        let s = 0;
+        for (let i = 0; i < pctFile.length; i++) s += pesi[i] * pctFile[i];
+        placeholder._upload.pct = Math.min(99, Math.round(s / totPesi));
         aggiornaBarraUpload(placeholder);
-        const onPct = pct => { placeholder._upload.pct = pct; aggiornaBarraUpload(placeholder); };
+      };
+      const lavora = async (i) => {
+        const f = tipoMedia(validi[i]) === 'image' ? await ridimensionaFoto(validi[i]) : validi[i];
+        const onPct = pct => { pctFile[i] = pct; aggPct(); };
         const suCloud = (tipoMedia(f) === 'image' || tipoMedia(f) === 'video') && CLOUDINARY.cloud && CLOUDINARY.preset;
         let m = await uploadFile(f, onPct);
         if (!m && suCloud) m = await uploadServer(f, onPct);   // Cloudinary non ha risposto: ripiego sul server
         if (!m && !suCloud) m = await uploadServer(f, onPct);  // secondo tentativo sul server
-        if (m) media.push(m);
-        else falliti++;
-      }
+        return m;
+      };
+      const res = await Promise.all(validi.map((_, i) => lavora(i)));
+      for (const m of res) { if (m) media.push(m); else falliti++; }
       inUpload = false;
 
       const idx = pending.indexOf(placeholder);
@@ -4988,16 +5021,13 @@
       if (!driveItems) {
         $('drive-grid').innerHTML = `<div class="media-empty">Caricamento del Drive…</div>`;
         const idx = await leggiFile('drive_index.json');
-        driveItems = (idx && Array.isArray(idx.items)) ? idx.items.filter(i => i.tipo === 'file' && i.file) : [];
+        // ESCLUSIVAMENTE i file di questo account: gli altri non entrano nemmeno in memoria
+        driveItems = (idx && Array.isArray(idx.items))
+          ? idx.items.filter(i => i.tipo === 'file' && i.file && i.owner === utenteLoggato.username)
+          : [];
         if (!driveItems.length) {
-          $('drive-grid').innerHTML = `<div class="media-empty">Nessun file sul Drive.<br>Carica qualcosa da <b>Nexiquar Drive</b> e comparirà qui.</div>`;
+          $('drive-grid').innerHTML = `<div class="media-empty">Nessun file tuo sul Drive.<br>Carica qualcosa da <b>Nexiquar Drive</b> e comparirà qui.</div>`;
           return;
-        }
-        const miei = driveItems.filter(i => i.owner === utenteLoggato.username);
-        if (!miei.length && driveSoloMiei) {
-          driveSoloMiei = false;
-          $('drive-miei-chip').classList.remove('active');
-          toast('Mostro tutti i file del Drive');
         }
       }
       renderDrive();
@@ -5017,14 +5047,12 @@
       const box = $('drive-grid');
       if (!driveItems || !driveItems.length) return;
       const q = ($('drive-search').value || '').trim().toLowerCase();
-      const mia = utenteLoggato.username;
       let voci = driveItems.filter(it => {
-        if (driveSoloMiei && it.owner !== mia) return false;
         if (driveFiltro !== 'tutti' && tipoDaMime(it.mime) !== driveFiltro) return false;
         if (q && !String(it.nome || '').toLowerCase().includes(q)) return false;
         return true;
       });
-      voci.sort((a, b) => (b.owner === mia) - (a.owner === mia) || (Date.parse(b.upload_at) || 0) - (Date.parse(a.upload_at) || 0));
+      voci.sort((a, b) => (Date.parse(b.upload_at) || 0) - (Date.parse(a.upload_at) || 0));
 
       const cnt = $('drive-count');
       if (cnt) cnt.textContent = `· ${voci.length} file`;
@@ -5043,10 +5071,9 @@
           : `<div class="dthumb">${ico}</div>`;
         const metas = [];
         if (it.size) metas.push(fmtSize(it.size));
-        if (it.owner !== mia) metas.push('@' + it.owner);
         const d = it.upload_at ? String(it.upload_at).slice(0, 10) : '';
         if (d && d.indexOf('0000') !== 0) metas.push(d);
-        return `<button class="drive-card ${it.owner === mia ? 'mine' : ''}" data-drive="${i}">
+        return `<button class="drive-card" data-drive="${i}">
             ${thumb}
             <div class="dname" title="${esc(it.nome || '')}">${esc(it.nome || it.file)}</div>
             <div class="dmeta">${esc(metas.join(' · '))}</div>
@@ -5308,13 +5335,8 @@
       $('drive-chips').addEventListener('click', (e) => {
         const c = e.target.closest('.chip');
         if (!c) return;
-        if (c.dataset.miei) {
-          driveSoloMiei = !driveSoloMiei;
-          c.classList.toggle('active', driveSoloMiei);
-        } else {
-          driveFiltro = c.dataset.tipo;
-          $('drive-chips').querySelectorAll('.chip:not([data-miei])').forEach(x => x.classList.toggle('active', x === c));
-        }
+        driveFiltro = c.dataset.tipo;
+        $('drive-chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
         renderDrive();
       });
       $('drive-grid').addEventListener('click', (e) => {
