@@ -1627,47 +1627,9 @@
         <p class="subtitle">Chat private con le persone che scegli tu.</p>
       </div>
 
-      <div class="tabs">
-        <button class="tab active" onclick="mostraTab('login')">Accedi</button>
-        <button class="tab" onclick="mostraTab('register')">Registrati</button>
-      </div>
-
-      <!-- LOGIN -->
-      <form id="loginForm" onsubmit="login(event)">
-        <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="login-username" required placeholder="Il tuo username" autocomplete="username">
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="login-password" required placeholder="Password" autocomplete="current-password">
-        </div>
-        <button type="submit" class="btn-primary" id="loginBtn">Accedi</button>
-      </form>
-
-      <!-- REGISTRAZIONE -->
-      <form id="registerForm" class="hidden" onsubmit="registra(event)">
-        <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="reg-username" required placeholder="es. mario.rossi" autocomplete="username">
-        </div>
-        <div class="form-group">
-          <label>Nome completo</label>
-          <input type="text" id="reg-nome" required placeholder="es. Mario Rossi" autocomplete="name">
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="reg-email" required placeholder="Email" autocomplete="email">
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="reg-password" required minlength="6" placeholder="Min 6 caratteri" autocomplete="new-password">
-        </div>
-        <button type="submit" class="btn-primary" id="regBtn">Crea account</button>
-      </form>
-
+      <button type="button" class="btn-primary" onclick="apriGateNexiquar()">Accedi con Nexiquar</button>
       <div id="auth-message" class="message"></div>
-      <p class="auth-hint">Gli account sono gli stessi di Nexiquar Cloud: la password viene salvata solo come hash SHA-256 con sale personale.</p>
+      <p class="auth-hint">Accesso e creazione account con lo stesso sistema di NexiCloud Drive: ID utente e password Nexiquar.</p>
     </div>
   </div>
 
@@ -1930,10 +1892,10 @@
       <div class="set-title">Account</div>
       <div class="set-row">
         <div class="set-left">
-          <div class="st">Foto profilo</div>
+          <div class="st">Foto profilo ed email</div>
           <div class="sd">Clicca il tuo avatar in alto a sinistra, oppure qui</div>
         </div>
-        <button class="btn-sec" onclick="chiudiImpostazioni();$('avatar-input').click()">Cambia</button>
+        <button class="btn-sec" onclick="chiudiImpostazioni();apriProfiloNexiquar()">Foto e email</button>
       </div>
       <div class="set-row">
         <div class="set-left">
@@ -2017,6 +1979,8 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Accesso unico Nexiquar (stesso sistema del Drive) -->
+  <script src="https://nexicloud.netlify.app/nexi-auth.js"></script>
   <script>
     // ====================== CONFIGURAZIONE ======================
     // Il vecchio database "prova" è stato cancellato: TUTTO (messaggi, contatti,
@@ -2440,12 +2404,16 @@
         nome: acc.nome || acc.username,
         email: acc.email || '',
         icona: acc.icona || null,
-        icona_aggiornata_il: acc.icona_aggiornata_il || null
+        icona_aggiornata_il: acc.icona_aggiornata_il || null,
+        foto: acc.foto || null,
+        nexiquarId: acc.nexiquarId || null
       };
     }
 
     function urlFoto(rif) {
-      if (!rif || !rif.icona) return null;
+      if (!rif) return null;
+      if (rif.foto) return rif.foto;   // foto profilo Nexiquar (data URL)
+      if (!rif.icona) return null;
       // l'icona può essere un nome file sul server oppure un URL completo (Cloudinary)
       if (/^https?:\/\//i.test(rif.icona)) return rif.icona + (rif.icona_aggiornata_il ? `?v=${encodeURIComponent(rif.icona_aggiornata_il)}` : '');
       return `${ACCT_BASE}/file/${encodeURIComponent(rif.icona)}?v=${encodeURIComponent(rif.icona_aggiornata_il || '1')}`;
@@ -2459,6 +2427,7 @@
 
     function scaricaFoto(url, tentativo = 1) {
       if (!url) return Promise.resolve(null);
+      if (url.indexOf('data:') === 0) return Promise.resolve(url);
       // immagini esterne (Cloudinary): le carica direttamente il browser, con la cache del CDN
       if (/^https?:\/\//i.test(url) && url.indexOf(API_BASE) !== 0) return Promise.resolve(url);
       const esiste = fotoCache.get(url);
@@ -2494,6 +2463,7 @@
        più "comparse" progressive = l'animazione di caricamento sparita) */
     function fotoRisolta(url) {
       if (!url) return '';
+      if (url.indexOf('data:') === 0) return url;
       if (/^https?:\/\//i.test(url) && url.indexOf(API_BASE) !== 0) return url;   // Cloudinary: dirette dal CDN
       const rec = fotoCache.get(url);
       return (rec && rec.u) ? rec.u : '';
@@ -2751,20 +2721,110 @@
       document.title = tot > 0 ? `(${tot}) LinkLoopChat` : 'LinkLoopChat';
     }
 
+
+    // ====================== ACCESSO NEXIQUAR (nexi-auth.js) ======================
+    /* Identità e account: sistema unico Nexiquar (come il Drive).
+       I messaggi/contatti restano sul server attuale: per non perdere le chat
+       esistenti, chi ha già un record sul server conserva il suo id (i nomi dei
+       file chat/contatti dipendono da quello); nome/email/foto vengono da
+       NexiAuth. Gli utenti solo-Nexiquar ricevono un id offset per non
+       collidere con gli id del server. */
+    const ID_OFFSET_NEXIQUAR = 1000000;
+
+    async function caricaAccountsUniti() {
+      const [doc, nexi] = await Promise.all([
+        getAccountDoc().catch(() => null),
+        (window.NexiAuth ? NexiAuth.accounts().catch(() => null) : Promise.resolve(null))
+      ]);
+      const uniti = new Map();
+      if (doc && Array.isArray(doc.accounts)) {
+        doc.accounts.forEach(a => { if (a && a.username) uniti.set(a.username, Object.assign({}, a)); });
+      }
+      if (Array.isArray(nexi)) {
+        nexi.forEach(a => {
+          if (!a || !a.username) return;
+          const esistente = uniti.get(a.username);
+          if (esistente) {
+            esistente.nome = a.nome || esistente.nome;
+            esistente.email = a.email || esistente.email || '';
+            esistente.foto = a.foto || null;
+            esistente.nexiquarId = a.id;
+          } else {
+            uniti.set(a.username, {
+              id: ID_OFFSET_NEXIQUAR + (a.id || 0),
+              nexiquarId: a.id,
+              username: a.username,
+              nome: a.nome || a.username,
+              email: a.email || '',
+              foto: a.foto || null,
+              icona: a.icona || null,
+              icona_aggiornata_il: a.icona_aggiornata_il || null
+            });
+          }
+        });
+      }
+      return Array.from(uniti.values());
+    }
+
+    function utenteDaSessioneNexiquar(sessione) {
+      const mio = accounts.find(a => a.username === sessione.username);
+      return {
+        id: mio ? mio.id : ID_OFFSET_NEXIQUAR + (sessione.id || 0),
+        nexiquarId: sessione.id,
+        username: sessione.username,
+        nome: sessione.nome || sessione.username,
+        email: sessione.email || '',
+        foto: sessione.foto || (mio && mio.foto) || null,
+        icona: sessione.icona || (mio && mio.icona) || null,
+        icona_aggiornata_il: sessione.icona_ver || (mio && mio.icona_aggiornata_il) || null
+      };
+    }
+
+    function apriGateNexiquar() {
+      if (!window.NexiAuth) {
+        mostraMessaggio('Sistema di accesso Nexiquar non caricato: ricarica la pagina', 'error');
+        return;
+      }
+      NexiAuth.openGate({
+        app: 'LinkLoopChat', badge: false,
+        onLogin: async (sessione) => {
+          accounts = await caricaAccountsUniti();
+          utenteLoggato = utenteDaSessioneNexiquar(sessione);
+          localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
+          await avviaChat();
+        }
+      });
+    }
+
+    /* true se la sessione Nexiquar è valida; altrimenti apre il gate */
+    function assicuraSessioneNexiquar() {
+      const sessione = window.NexiAuth ? NexiAuth.session() : null;
+      if (!sessione) { apriGateNexiquar(); return false; }
+      if (!utenteLoggato || utenteLoggato.username !== sessione.username) {
+        utenteLoggato = utenteDaSessioneNexiquar(sessione);
+      }
+      return true;
+    }
+
+    function apriProfiloNexiquar() {
+      if (!assicuraSessioneNexiquar()) return;
+      NexiAuth.openProfile({
+        onSave: async (sessione) => {
+          accounts = await caricaAccountsUniti();
+          utenteLoggato = utenteDaSessioneNexiquar(sessione);
+          localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
+          renderAvatarMio();
+          renderLista();
+          if (chatAperta) { convAvatarSig = ''; setConvAvatar(); }
+          toast('Profilo aggiornato');
+        }
+      });
+    }
+
     // ====================== AUTH ======================
     function mostraTab(tab) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      $('loginForm').classList.add('hidden');
-      $('registerForm').classList.add('hidden');
-      $('auth-message').className = 'message';
-
-      if (tab === 'login') {
-        document.querySelectorAll('.tab')[0].classList.add('active');
-        $('loginForm').classList.remove('hidden');
-      } else {
-        document.querySelectorAll('.tab')[1].classList.add('active');
-        $('registerForm').classList.remove('hidden');
-      }
+      /* Accesso e registrazione: solo gate Nexiquar (come il Drive). */
+      apriGateNexiquar();
     }
 
     function mostraMessaggio(testo, tipo) {
@@ -2774,102 +2834,13 @@
     }
 
     async function registra(e) {
-      e.preventDefault();
-      const btn = $('regBtn');
-      btn.disabled = true;
-      btn.innerText = 'Creazione account...';
-
-      const username = sanitizza($('reg-username').value);
-      const nome = $('reg-nome').value.trim();
-      const email = $('reg-email').value.trim();
-      const password = $('reg-password').value;
-
-      if (username.length < 3) { mostraMessaggio('Username: min 3 caratteri (lettere, numeri, . _ -)', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-      if (nome.length < 2) { mostraMessaggio('Inserisci il tuo nome', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostraMessaggio('Inserisci un indirizzo email valido', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-      if (password.length < 6) { mostraMessaggio('La password deve avere almeno 6 caratteri', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-
-      try {
-        const doc = await getAccountDoc();
-        if (!doc) { mostraMessaggio('Database account non raggiungibile', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-
-        if (doc.accounts.some(a => a.username === username)) { mostraMessaggio('Username già in uso', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-        if (doc.accounts.some(a => String(a.email || '').toLowerCase() === email.toLowerCase())) { mostraMessaggio('Email già registrata', 'error'); btn.disabled = false; btn.innerText = 'Crea account'; return; }
-
-        const salt = saleCasuale();
-        const hash = hashPassword(password, salt);
-        const now = new Date().toISOString();
-
-        doc.accounts.push({
-          id: doc.accounts.length ? Math.max(...doc.accounts.map(a => a.id || 0)) + 1 : 1,
-          username: username,
-          nome: nome,
-          email: email,
-          password: { alg: 'SHA-256', salt: salt, hash: hash },
-          icona: null,
-          icona_originale: null,
-          icona_aggiornata_il: null,
-          creato_il: now,
-          ultimo_accesso: now,
-          accessi: 1
-        });
-
-        if (await salvaAccountDoc(doc)) {
-          accounts = doc.accounts;
-          mostraMessaggio('Account creato su Nexiquar Cloud! Ora accedi.', 'success');
-          $('registerForm').reset();
-          setTimeout(() => mostraTab('login'), 1200);
-        } else {
-          mostraMessaggio('Errore durante il salvataggio', 'error');
-        }
-      } catch {
-        mostraMessaggio('Errore di connessione', 'error');
-      }
-
-      btn.disabled = false;
-      btn.innerText = 'Crea account';
+      if (e) e.preventDefault();
+      apriGateNexiquar();
     }
 
     async function login(e) {
-      e.preventDefault();
-      const btn = $('loginBtn');
-      btn.disabled = true;
-      btn.innerText = 'Accesso...';
-
-      const username = sanitizza($('login-username').value);
-      const password = $('login-password').value;
-
-      try {
-        const doc = await getAccountDoc();
-        if (!doc) {
-          mostraMessaggio('Database account non raggiungibile', 'error');
-        } else {
-          const acc = doc.accounts.find(a => a.username === username);
-          let ok = false;
-          if (acc && acc.password && acc.password.hash) {
-            ok = hashPassword(password, acc.password.salt || '') === String(acc.password.hash).toLowerCase();
-          } else if (acc && typeof acc.password === 'string') {
-            ok = acc.password === password; // account vecchi (password in chiaro)
-          }
-
-          if (ok) {
-            acc.ultimo_accesso = new Date().toISOString();
-            acc.accessi = (acc.accessi || 0) + 1;
-            await salvaAccountDoc(doc);
-            accounts = doc.accounts;
-            utenteLoggato = sessioneDa(acc);
-            localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
-            await avviaChat();
-          } else {
-            mostraMessaggio('Username o password non corretti', 'error');
-          }
-        }
-      } catch {
-        mostraMessaggio('Errore di connessione', 'error');
-      }
-
-      btn.disabled = false;
-      btn.innerText = 'Accedi';
+      if (e) e.preventDefault();
+      apriGateNexiquar();
     }
 
     function logout() {
@@ -2912,7 +2883,8 @@
       document.title = 'LinkLoopChat';
       $('app-screen').classList.add('hidden');
       $('auth-screen').classList.remove('hidden');
-      mostraTab('login');
+      if (window.NexiAuth) NexiAuth.logout();
+      apriGateNexiquar();
     }
 
     // ====================== CONTATTI ======================
@@ -2978,20 +2950,23 @@
 
     async function refreshListaInterna() {
       if (!utenteLoggato) return;
-      const [doc, contattiNow, vistiNow, gruppiRaw] = await Promise.all([
-        getAccountDoc(),
+      const [uniti, contattiNow, vistiNow, gruppiRaw] = await Promise.all([
+        caricaAccountsUniti(),
         caricaContatti(),
         caricaVisti(),
         leggiFile('groups.json')
       ]);
 
-      if (doc && doc.accounts.length) {
-        accounts = doc.accounts;
-        const mio = accounts.find(a => a.id === utenteLoggato.id || a.username === utenteLoggato.username);
-        if (mio && (mio.icona !== utenteLoggato.icona || mio.icona_aggiornata_il !== utenteLoggato.icona_aggiornata_il)) {
-          utenteLoggato = sessioneDa(mio);
-          localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
-          renderAvatarMio();
+      if (uniti.length) {
+        accounts = uniti;
+        const sessione = window.NexiAuth ? NexiAuth.session() : null;
+        if (sessione) {
+          const prima = JSON.stringify(utenteLoggato);
+          utenteLoggato = utenteDaSessioneNexiquar(sessione);
+          if (JSON.stringify(utenteLoggato) !== prima) {
+            localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
+            renderAvatarMio();
+          }
         }
       }
 
@@ -3737,6 +3712,7 @@
     }
 
     function invia(testo, media, extra) {
+      if (!assicuraSessioneNexiquar()) return false;   // senza accesso Nexiquar: gate, niente invio
       if (!chatAperta || !utenteLoggato) return false;
       const key = keyDi(chatAperta);
       if (!key) return false;
@@ -3876,6 +3852,7 @@
       if (e) e.preventDefault();
       const input = $('message-input');
       const text = input.value.trim();
+      if (!assicuraSessioneNexiquar()) return;
       if (!text || !chatAperta || !utenteLoggato) return;
       input.value = '';
       const ok = invia(text, []);
@@ -4159,57 +4136,8 @@
     }
 
     async function cambiaFoto(file) {
-      if (!utenteLoggato) return;
-      if (!file) return;
-      if (!file.type.startsWith('image/')) { toast('Seleziona un file immagine', 'errore'); return; }
-      if (file.size > 64 * 1024 * 1024) { toast('Immagine troppo grande (max 64 MB)', 'errore'); return; }
-
-      toastLoading('Caricamento foto profilo…');
-      try {
-        const png = await ritagliaInPng(file, 512);
-        const nomeFile = nomeAvatar(utenteLoggato.username);
-
-        // la foto profilo è una foto: prima Cloudinary, se non va si ripiega sul server
-        let nomeFinale = null;
-        const suCloud = (CLOUDINARY.cloud && CLOUDINARY.preset) ? await uploadCloudinary(png, null, 'image') : null;
-        if (suCloud) {
-          nomeFinale = suCloud.url;   // URL completo di Cloudinary, salvato così com'è
-        } else {
-          const fd = new FormData();
-          fd.append('file', png, nomeFile);
-          fd.append('uploader', 'linkloopchat');
-          const res = await fetch(`${ACCT_BASE}/upload`, { method: 'POST', headers: NGROK_HEADERS, body: fd });
-          if (!res.ok) throw new Error('Il server ha rifiutato il caricamento (' + res.status + ')');
-          try { const d = await res.json(); if (d && d.filename) nomeFinale = d.filename; } catch { /* non JSON */ }
-          if (!nomeFinale) nomeFinale = nomeFile;
-        }
-
-        const doc = await getAccountDoc();
-        if (!doc) throw new Error('Database account non raggiungibile');
-        const mio = doc.accounts.find(a => a.id === utenteLoggato.id) || doc.accounts.find(a => a.username === utenteLoggato.username);
-        if (!mio) throw new Error('Account non trovato nel server');
-
-        mio.icona = nomeFinale;
-        mio.icona_originale = file.name;
-        mio.icona_aggiornata_il = new Date().toISOString();
-
-        if (!await salvaAccountDoc(doc)) throw new Error('Impossibile aggiornare l\'account');
-
-        accounts = doc.accounts;
-        utenteLoggato = sessioneDa(mio);
-        localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
-
-        // invalida la cache delle immagini: la foto è cambiata
-        fotoCache.forEach(r => { if (r.u) URL.revokeObjectURL(r.u); });
-        fotoCache.clear();
-
-        renderAvatarMio();
-        renderLista();
-        if (chatAperta) setConvAvatar();
-        toast('Foto profilo aggiornata');
-      } catch (err) {
-        toast(err && err.message ? err.message : 'Errore nel caricamento', 'errore');
-      }
+      /* Foto profilo ed email: profilo Nexiquar unico (nexi-auth.js). */
+      apriProfiloNexiquar();
     }
 
     // ---------- LIGHTBOX ----------
@@ -5111,16 +5039,17 @@
 
     // ====================== AVVIO ======================
     async function avviaChat() {
-      // la sessione è valida solo se l'account esiste ancora su nexiquaraccount
-      const doc = await getAccountDoc();
-      if (!doc || !doc.accounts.some(a => a.username === utenteLoggato.username)) {
-        localStorage.removeItem('linkloop_user');
+      const sessione = window.NexiAuth ? NexiAuth.session() : null;
+      if (!sessione) {
         utenteLoggato = null;
-        mostraMessaggio('Questo account non esiste più: creane uno nuovo su Nexiquar Cloud', 'error');
-        mostraTab('login');
+        $('app-screen').classList.add('hidden');
+        $('auth-screen').classList.remove('hidden');
+        apriGateNexiquar();
         return;
       }
-      accounts = doc.accounts;
+      accounts = await caricaAccountsUniti();
+      utenteLoggato = utenteDaSessioneNexiquar(sessione);
+      localStorage.setItem('linkloop_user', JSON.stringify(utenteLoggato));
 
       caricaPrefs();
       richiediNotifiche();
@@ -5384,11 +5313,7 @@
       $('lightbox-img').addEventListener('click', (e) => e.stopPropagation());
 
       // --- foto profilo ---
-      $('my-avatar-btn').addEventListener('click', () => $('avatar-input').click());
-      $('avatar-input').addEventListener('change', (e) => {
-        cambiaFoto(e.target.files[0]);
-        e.target.value = '';
-      });
+      $('my-avatar-btn').addEventListener('click', () => apriProfiloNexiquar());
 
       // --- stato online quando la pagina si chiude ---
       window.addEventListener('pagehide', () => disattivaPresenza());
@@ -5396,18 +5321,14 @@
     });
 
     window.onload = () => {
-      const saved = localStorage.getItem('linkloop_user');
-      if (saved) {
-        try {
-          utenteLoggato = JSON.parse(saved);
-          if (utenteLoggato && utenteLoggato.id) {
-            avviaChat();
-            return;
-          }
-        } catch { /* ignore */ }
+      /* Accesso solo Nexiquar: la vecchia sessione locale non basta più. */
+      if (window.NexiAuth && NexiAuth.session()) {
+        avviaChat();
+      } else {
         localStorage.removeItem('linkloop_user');
+        $('auth-screen').classList.remove('hidden');
+        apriGateNexiquar();
       }
-      mostraTab('login');
     };
   </script>
 </body>
