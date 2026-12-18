@@ -374,15 +374,6 @@
             return a.email && String(a.email).toLowerCase() === email.toLowerCase();
         })) throw new Error('Email già in uso');
 
-        if (lista.length) {
-            if (!opts.masterPassword) {
-                throw new Error('Inserisci la password di un account già esistente');
-            }
-            var masterHash = await sha256(opts.masterPassword);
-            if (!costanteUguale(masterHash, AUTH_SHA256)) {
-                throw new Error('Password Nexiquar non corretta');
-            }
-        }
         var now = new Date().toISOString();
         var account = {
             id: lista.length ? Math.max.apply(null, lista.map(function (a) { return (a && a.id) || 0; })) + 1 : 1,
@@ -759,11 +750,7 @@
             '<input id="nxauth-reg-pw" type="password" placeholder="Almeno 6 caratteri" autocomplete="new-password">' +
             '<label for="nxauth-reg-pw2">Conferma nuova password</label>' +
             '<input id="nxauth-reg-pw2" type="password" placeholder="Ripeti la password" autocomplete="new-password">' +
-            '<div id="nxauth-master-box" style="display:none">' +
-            '<label for="nxauth-reg-master">Password di un account già esistente</label>' +
-            '<input id="nxauth-reg-master" type="password" placeholder="Solo per aggiungere un altro account" autocomplete="current-password">' +
-            '<div class="nx-hint">Serve per creare un nuovo account Nexiquar.</div>' +
-            '</div></div>' +
+            '</div>' +
             '<div class="nx-err" id="nxauth-err"></div>' +
             '<button class="nx-btn" id="nxauth-submit" type="submit">Accedi</button>' +
             '</form>' +
@@ -791,11 +778,6 @@
             if (aReg) aReg.addEventListener('click', function () { impostaModo('register'); });
             if (aLog) aLog.addEventListener('click', function () { impostaModo('login'); });
             errore('');
-            if (m === 'register') {
-                accounts().then(function (lista) {
-                    gate.querySelector('#nxauth-master-box').style.display = lista.length ? '' : 'none';
-                }).catch(function () { /* il controllo vero avviene all'invio */ });
-            }
             setTimeout(function () {
                 var el = gate.querySelector(m === 'login' ? '#nxauth-id' : '#nxauth-reg-id');
                 if (el) el.focus();
@@ -822,9 +804,7 @@
                             throw new Error('Le password non coincidono');
                         }
                         var acc = await register(
-                            gate.querySelector('#nxauth-reg-id').value, pw, {
-                                masterPassword: gate.querySelector('#nxauth-reg-master').value
-                            });
+                            gate.querySelector('#nxauth-reg-id').value, pw, {});
                         risultato = await login(acc.username, pw);
                     }
                     gate.remove();
