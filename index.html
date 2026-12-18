@@ -2169,7 +2169,7 @@
     async function leggiFileSu(base, nome, tentativi = 1) {
       for (let i = 1; i <= tentativi; i++) {
         try {
-          const res = await fetch(`${base}/file/${nome}`, { headers: NGROK_HEADERS, cache: 'no-store' });
+          const res = await fetch(`${base}/file/${nome}`, { headers: NGROK_HEADERS, cache: 'no-store', signal: AbortSignal.timeout(5000) });
           if (res.ok) return await res.json();
           if (res.status === 404) return undefined;   // file inesistente: non è un errore, non ritento
         } catch { /* il tunnel ogni tanto droppa: riprovo */ }
@@ -2195,8 +2195,38 @@
       return false;
     }
 
-    const leggiFile = (n) => leggiFileSu(API_BASE, n, 3);
-    const scriviFile = (n, d) => scriviFileSu(API_BASE, n, d, 3);
+    /* Storage primario: indice Telegram via NexiAuth (linkloop_files),
+       cosi' contatti/messaggi/gruppi funzionano senza il mini server.
+       Se il file non c'e' ancora su Telegram, provo una volta il vecchio
+       server penguin: se li' esiste lo restituisco e lo migro su Telegram
+       in background (le vecchie chat non si perdono). */
+    let penguinGiuFino = 0;
+    const penguinAssenti = new Set();   // file gia' cercati su penguin e non trovati
+    async function leggiFile(nome) {
+      if (window.NexiAuth && NexiAuth.fileLeggi) {
+        const v = await NexiAuth.fileLeggi(nome);
+        if (v !== undefined && v !== null) return v;
+        if (Date.now() < penguinGiuFino || penguinAssenti.has(nome)) {
+          return v === null ? null : undefined;
+        }
+        const vecchio = await leggiFileSu(API_BASE, nome, 1);
+        if (vecchio === null) penguinGiuFino = Date.now() + 300000;   // penguin giu': riprovo tra 5 min
+        if (vecchio === undefined) penguinAssenti.add(nome);
+        if (vecchio !== undefined && vecchio !== null) {
+          NexiAuth.fileScrivi(nome, vecchio).catch(() => {});
+          return vecchio;
+        }
+        return v === null ? null : undefined;
+      }
+      return leggiFileSu(API_BASE, nome, 3);
+    }
+    async function scriviFile(nome, dati) {
+      if (window.NexiAuth && NexiAuth.fileScrivi) {
+        const ok = await NexiAuth.fileScrivi(nome, dati);
+        if (ok) return true;
+      }
+      return scriviFileSu(API_BASE, nome, dati, 1);
+    }
 
     // ============ MESSAGGI: SONDA + CACHE (niente download se la chat non cambia) ============
     // Il server risponde a "Range: bytes=0-0" con 206 + etag/dimensione in ~400 byte:
@@ -2226,46 +2256,14 @@
        serve la certezza assoluta — nessuna certezza → null, mai un'ipotesi. */
     async function leggiFileChat(key, stricto) {
       const c = cacheMsg.get(key);
-      const forzato = c && (Date.now() - (c.at || 0) > 120000);   // riconciliazione di sicurezza ogni 2 min
-      let res = null;
-      try {
-        res = await fetch(`${API_BASE}/file/${key}`, {
-          headers: Object.assign({}, NGROK_HEADERS, { Range: 'bytes=0-0' }),
-          cache: 'no-store'
-        });
-      } catch { return stricto ? null : (c ? c.msgs : null); }   // rete giù: stricto non rischia
-      if (res.status === 404) { cacheMsg.delete(key); return undefined; }
-      if (res.status === 206) {
-        const cr = res.headers.get('content-range') || '/';
-        const size = Number(cr.split('/')[1]) || 0;
-        const eta = res.headers.get('etag') || res.headers.get('last-modified') || String(size);
-        try { if (res.body) await res.body.cancel(); } catch { /* 1 byte, comunque ok */ }
-        if (c && !forzato && c.eta && c.eta === eta && c.etaSize === size) {
-          c.at = Date.now();
-          return c.msgs;   // invariato: zero download (la sonda GARANTISCE che è il contenuto vivo)
-        }
-        const arr = await leggiFile(key);
-        if (arr === null) return stricto ? null : (c ? c.msgs : null);   // stricto: senza contenuto fresco non si scrive
-        if (Array.isArray(arr)) {
-          cacheMsg.set(key, { eta: eta, etaSize: size, msgs: arr, at: Date.now() });
-          salvaMsgsLS(key, arr);
-        }
-        return arr;
+      const arr = await leggiFile(key);
+      if (arr === undefined) { cacheMsg.delete(key); return undefined; }
+      if (arr === null || !Array.isArray(arr)) {
+        return stricto ? null : (c ? c.msgs : null);
       }
-      if (res.ok) {
-        // il server ha ignorato il Range: il file intero è già arrivato, lo uso così com'è
-        try {
-          const arr = await res.json();
-          if (Array.isArray(arr)) {
-            const eta = res.headers.get('etag') || res.headers.get('last-modified') || String(arr.length);
-            const size = Number(res.headers.get('content-length')) || 0;
-            cacheMsg.set(key, { eta: eta, etaSize: size, msgs: arr, at: Date.now() });
-            salvaMsgsLS(key, arr);
-            return arr;
-          }
-        } catch { /* risposta corrotta: sotto cade nel ramo errori */ }
-      }
-      return stricto ? null : (c ? c.msgs : null);
+      cacheMsg.set(key, { eta: String(arr.length), etaSize: 0, msgs: arr, at: Date.now() });
+      salvaMsgsLS(key, arr);
+      return arr;
     }
 
     function scriviKeepalive(base, nome, dati) {
@@ -2372,7 +2370,9 @@
 
     // ====================== ACCOUNT (database nexiquaraccount) ======================
     async function getAccountDoc() {
-      const doc = await leggiFileSu(ACCT_BASE, 'accounts.json', 3);
+      if (Date.now() < penguinGiuFino) return null;
+      const doc = await leggiFileSu(ACCT_BASE, 'accounts.json', 1);
+      if (doc === null) penguinGiuFino = Date.now() + 300000;
       return (doc && Array.isArray(doc.accounts)) ? doc : null;
     }
 
@@ -2514,17 +2514,13 @@
     async function scriviPresenza(online) {
       if (!utenteLoggato) return;
       const dati = { online: !!online, at: new Date().toISOString(), username: utenteLoggato.username };
-      if (online) {
-        await scriviFile(nomePresenza(utenteLoggato.id), dati);
-      } else {
-        scriviKeepalive(API_BASE, nomePresenza(utenteLoggato.id), dati);
-      }
+      await scriviFile(nomePresenza(utenteLoggato.id), dati);
     }
 
     function attivaPresenza() {
       clearInterval(timerPresenza);
       scriviPresenza(true);
-      timerPresenza = setInterval(() => scriviPresenza(true), 10000);
+      timerPresenza = setInterval(() => scriviPresenza(true), 60000);
     }
 
     function disattivaPresenza() {
@@ -2532,7 +2528,7 @@
       timerPresenza = null;
       scriviPresenza(false);
       if (utenteLoggato) {
-        scriviKeepalive(API_BASE, nomeTyping(utenteLoggato.id), { chat: null, at: new Date().toISOString() });
+        scriviFile(nomeTyping(utenteLoggato.id), { chat: null, at: new Date().toISOString() });
       }
     }
 
@@ -2549,7 +2545,7 @@
     async function scriviTyping(chat) {
       if (!utenteLoggato) return;
       const ora = Date.now();
-      if (ora - ultimaScritturaTyping < 1200) return;
+      if (ora - ultimaScritturaTyping < 30000) return;   // indice Telegram: niente scritture frequenti
       ultimaScritturaTyping = ora;
       await scriviFile(nomeTyping(utenteLoggato.id), { chat: chat || null, at: new Date().toISOString() });
     }
@@ -2576,7 +2572,7 @@
       const key = keyDi(nome);
       if (!key || t.chat !== key) return false;
       const at = Date.parse(t.at);
-      return !isNaN(at) && (Date.now() - at) < 4500;
+      return !isNaN(at) && (Date.now() - at) < 35000;
     }
 
     // ====================== PREFERENZE (localStorage) ======================
@@ -2926,7 +2922,10 @@
       const suoiRaw = await leggiFile(nomeContatti(altro.id));
       // null = lettura fallita: si salta l'aggiornamento piuttosto che rischiare
       // di sovrascrivere la sua lista contatti con una lista vuota
-      if (Array.isArray(suoiRaw) && !suoiRaw.includes(utenteLoggato.username)) {
+      if (suoiRaw === undefined) {
+        // primo contatto per lui: creo la sua lista con me dentro
+        await scriviFile(nomeContatti(altro.id), [utenteLoggato.username]);
+      } else if (Array.isArray(suoiRaw) && !suoiRaw.includes(utenteLoggato.username)) {
         suoiRaw.push(utenteLoggato.username);
         await scriviFile(nomeContatti(altro.id), suoiRaw);
       }
@@ -5079,13 +5078,13 @@
         if (document.hidden) { const n = Date.now(); if (n - ultGiroL < 12000) return; ultGiroL = n; }
         if (listaInCorso) return;   // il giro precedente è ancora in ballo: non accavalliamo
         refreshLista().catch(() => {});
-      }, 2500);
+      }, 5000);
       timerMsg = setInterval(() => {
         if (!utenteLoggato || !chatAperta) return;
         if (document.hidden) { const n = Date.now(); if (n - ultGiroM < 8000) return; ultGiroM = n; }
         if (aggInCorso) return;
         aggiornaChatAperta().catch(() => {});
-      }, 500);
+      }, 2000);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
