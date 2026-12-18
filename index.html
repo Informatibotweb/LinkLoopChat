@@ -2224,6 +2224,9 @@
       if (window.NexiAuth && NexiAuth.fileScrivi) {
         const ok = await NexiAuth.fileScrivi(nome, dati);
         if (ok) return true;
+        window.__ultimoErroreScrittura = 'salvataggio Telegram non riuscito';
+      } else {
+        window.__ultimoErroreScrittura = 'modulo NexiAuth vecchio in cache: ricarica la pagina';
       }
       return scriviFileSu(API_BASE, nome, dati, 1);
     }
@@ -2915,7 +2918,7 @@
 
       const okMiei = await scriviFile(nomeContatti(utenteLoggato.id), miei);
       if (!okMiei) {
-        toast('Impossibile aggiungere il contatto', 'errore');
+        toast('Impossibile aggiungere il contatto: ' + (window.__ultimoErroreScrittura || 'errore sconosciuto'), 'errore');
         return;
       }
 
