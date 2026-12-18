@@ -543,6 +543,23 @@
             if (!idx.raw.linkloop_files || typeof idx.raw.linkloop_files !== 'object') {
                 idx.raw.linkloop_files = {};
             }
+            /* Merge anti-perdita: se nel frattempo un altro utente ha scritto
+               messaggi piu' nuovi nello stesso file, li conservo invece di
+               sovrascriverli (le scritture concorrenti si cancellavano). */
+            var esistenti = idx.raw.linkloop_files[nome];
+            if (Array.isArray(esistenti) && Array.isArray(dati) &&
+                esistenti.length && dati.length &&
+                esistenti[0] && typeof esistenti[0] === 'object' && 'id' in esistenti[0]) {
+                var ids = {};
+                var maxId = 0;
+                dati.forEach(function (m) {
+                    if (m && m.id != null) { ids[m.id] = true; if (m.id > maxId) maxId = m.id; }
+                });
+                var nuovi = esistenti.filter(function (m) {
+                    return m && m.id != null && !ids[m.id] && m.id > maxId;
+                });
+                if (nuovi.length) dati = dati.concat(nuovi);
+            }
             idx.raw.linkloop_files[nome] = dati;
             await scriviIndice(idx.raw, idx.ref);
             indiceCache = idx; indiceCacheAt = Date.now();
