@@ -10,8 +10,23 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<style id="nx-grafica-animata">
+/* Grafiche animate da grafica.html: uovo blu, eclissi, aurora, prisma + polvere */
+.nx-cosmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0c0c11}
+.nx-cosmo i{position:absolute;border-radius:50%;filter:blur(2px);will-change:transform,opacity}
+.nx-cosmo .egg{width:70vmax;height:70vmax;left:-18vmax;top:-30vmax;background:radial-gradient(closest-side,#3b70c8 0,#3362b6 32%,#284b8e 54%,#1d3058 74%,rgba(23,27,40,0) 93%);animation:nxDrift1 26s ease-in-out infinite alternate}
+.nx-cosmo .eclipse{width:60vmax;height:60vmax;right:-22vmax;top:8vmax;background:radial-gradient(closest-side,rgba(169,194,238,.85),rgba(91,131,211,.55) 34%,rgba(42,63,120,.25) 64%,transparent);animation:nxDrift2 32s ease-in-out infinite alternate}
+.nx-cosmo .aurora{width:90vmax;height:45vmax;left:-10vmax;bottom:-24vmax;background:radial-gradient(closest-side,rgba(143,188,217,.7),rgba(111,161,86,.55) 45%,rgba(63,106,62,.2) 70%,transparent);animation:nxDrift1 38s ease-in-out infinite alternate-reverse}
+.nx-cosmo .prism{width:55vmax;height:28vmax;right:-8vmax;bottom:-10vmax;background:radial-gradient(closest-side,rgba(242,198,159,.75),rgba(208,131,73,.45) 48%,transparent);animation:nxDrift2 29s ease-in-out infinite alternate-reverse}
+.nx-cosmo .dust{inset:-10%;border-radius:0;filter:none;background-image:radial-gradient(2px 2px at 12% 22%,#ff8f36 50%,transparent 51%),radial-gradient(2px 2px at 32% 68%,#2fd0ee 50%,transparent 51%),radial-gradient(2px 2px at 54% 14%,#3ddc6e 50%,transparent 51%),radial-gradient(2px 2px at 71% 44%,#6ea6ff 50%,transparent 51%),radial-gradient(2px 2px at 86% 78%,#fff3e0 50%,transparent 51%),radial-gradient(2px 2px at 44% 88%,#ffbe54 50%,transparent 51%),radial-gradient(2px 2px at 92% 18%,#66e2ff 50%,transparent 51%),radial-gradient(2px 2px at 22% 48%,#ff6f28 50%,transparent 51%);background-size:640px 640px;animation:nxDust 24s linear infinite alternate,nxTwinkle 3.6s ease-in-out infinite alternate}
+@keyframes nxDrift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+@keyframes nxDrift2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-5vmax,5vmax,0) scale(.96)}}
+@keyframes nxDust{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,40px,0)}}
+@keyframes nxTwinkle{from{opacity:.45}to{opacity:1}}
+:where(body)>*:not(.nx-cosmo){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.nx-cosmo i{animation:none!important}}
+</style></head>
+<body><div class="nx-cosmo" aria-hidden="true"><i class="egg"></i><i class="eclipse"></i><i class="aurora"></i><i class="prism"></i><i class="dust"></i></div>
 <div class="aurora" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
 </div>
