@@ -1,0 +1,13 @@
+# LinkLoopChat Web su Netlify (sito statico, nessuna build).
+# config.js contiene le credenziali Telegram iniettate al deploy: mai in cache a lungo.
+[[headers]]
+  for = "/config.js"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
