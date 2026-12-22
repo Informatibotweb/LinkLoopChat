@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <style id="nx-grafica-animata">
 /* Grafiche animate da grafica.html: uovo blu, eclissi, aurora, prisma + polvere */
-.nx-cosmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0c0c11}
+html{background:#0c0c11!important}body{background:transparent!important}.nx-cosmo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0c0c11}
 .nx-cosmo i{position:absolute;border-radius:50%;filter:blur(2px);will-change:transform,opacity}
 .nx-cosmo .egg{width:70vmax;height:70vmax;left:-18vmax;top:-30vmax;background:radial-gradient(closest-side,#3b70c8 0,#3362b6 32%,#284b8e 54%,#1d3058 74%,rgba(23,27,40,0) 93%);animation:nxDrift1 26s ease-in-out infinite alternate}
 .nx-cosmo .eclipse{width:60vmax;height:60vmax;right:-22vmax;top:8vmax;background:radial-gradient(closest-side,rgba(169,194,238,.85),rgba(91,131,211,.55) 34%,rgba(42,63,120,.25) 64%,transparent);animation:nxDrift2 32s ease-in-out infinite alternate}
@@ -23,7 +23,7 @@
 @keyframes nxDrift2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-5vmax,5vmax,0) scale(.96)}}
 @keyframes nxDust{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,40px,0)}}
 @keyframes nxTwinkle{from{opacity:.45}to{opacity:1}}
-:where(body)>*:not(.nx-cosmo){position:relative;z-index:1}
+/* Fix: niente position:relative sui figli del body: pannelli/pulsanti fixed restano fuori dal flusso, niente vuoto dopo il footer */
 @media (prefers-reduced-motion:reduce){.nx-cosmo i{animation:none!important}}
 </style></head>
 <body><div class="nx-cosmo" aria-hidden="true"><i class="egg"></i><i class="eclipse"></i><i class="aurora"></i><i class="prism"></i><i class="dust"></i></div>
