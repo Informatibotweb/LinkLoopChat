@@ -25,7 +25,40 @@ html{background:#0c0c11!important}body{background:transparent!important}.nx-cosm
 @keyframes nxTwinkle{from{opacity:.45}to{opacity:1}}
 /* Fix: niente position:relative sui figli del body: pannelli/pulsanti fixed restano fuori dal flusso, niente vuoto dopo il footer */
 @media (prefers-reduced-motion:reduce){.nx-cosmo i{animation:none!important}}
-</style></head>
+</style><style id="nx-liquid-gallery">
+/* Liquid Glass gallery (liquidglassdesign.com): bolla iridescente, jelly, frosted/clear/blur, home pillola */
+.nx-cosmo::before,.nx-cosmo::after{content:"";position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.28) 12%,transparent 34%),
+ radial-gradient(circle at 72% 82%,rgba(255,255,255,.35),transparent 42%),
+ conic-gradient(from 210deg,rgba(255,120,200,.55),rgba(120,200,255,.55),rgba(140,255,190,.5),rgba(255,230,130,.55),rgba(190,140,255,.55),rgba(255,120,200,.55));
+ -webkit-mask:radial-gradient(circle,transparent 58%,#000 78%,#000 96%,transparent 100%);
+ mask:radial-gradient(circle,transparent 58%,#000 78%,#000 96%,transparent 100%);
+ border:1px solid rgba(255,255,255,.35);
+ box-shadow:inset 0 0 42px rgba(255,255,255,.28),inset -18px -22px 44px rgba(150,180,255,.25),0 24px 60px rgba(0,0,0,.28)}
+.nx-cosmo::before{width:34vmin;height:34vmin;right:6vmin;top:9vmin;opacity:.62;animation:nxBubbleFloat 11s ease-in-out infinite alternate}
+.nx-cosmo::after{width:19vmin;height:19vmin;left:7vmin;bottom:12vmin;opacity:.5;animation:nxBubbleFloat 14s ease-in-out infinite alternate-reverse}
+@keyframes nxBubbleFloat{from{transform:translate3d(0,0,0) scale(1) rotate(0deg)}to{transform:translate3d(-2.4vmin,3.2vmin,0) scale(1.07) rotate(14deg)}}
+header,nav,.card,.glass-card,.app-card,.dl-card,.stat-card,.cloud-card,.panel,.glass,[role="dialog"]{
+ -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+ background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 42%,rgba(255,255,255,.10));
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.10),0 14px 36px rgba(0,0,0,.30)}
+.btn,button:not(.chat-title){
+ -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 48%,rgba(255,255,255,.16));
+ border:1px solid rgba(255,255,255,.34);border-radius:999px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.28);
+ transition:transform .38s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,filter .3s ease}
+.btn:hover,button:not(.chat-title):hover{transform:translateY(-1px) scale(1.035);filter:brightness(1.08);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 16px rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.34)}
+.btn:active,button:not(.chat-title):active{transform:scale(.955);transition-duration:.14s}
+h1,h2{text-shadow:0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.42)}
+@media (prefers-reduced-motion:reduce){
+ .nx-cosmo::before,.nx-cosmo::after{animation:none}
+ .btn,button:not(.chat-title){transition:none}
+ .btn:hover,.btn:active,button:not(.chat-title):hover,button:not(.chat-title):active{transform:none}}
+</style>
+</head>
 <body><div class="nx-cosmo" aria-hidden="true"><i class="egg"></i><i class="eclipse"></i><i class="aurora"></i><i class="prism"></i><i class="dust"></i></div>
 <div class="aurora" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
