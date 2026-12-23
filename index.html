@@ -58,8 +58,37 @@ h1,h2{text-shadow:0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.42)}
  .btn,button:not(.chat-title){transition:none}
  .btn:hover,.btn:active,button:not(.chat-title):hover,button:not(.chat-title):active{transform:none}}
 </style>
+<style id="nx-liquid-bar">
+/* Liquid Glass bar (CodePen raVpwJL): pillola galleggiante, velo bianco, specular inset, lente SVG */
+.chat-head,nav.tabbar{border-radius:999px!important;border:1px solid rgba(255,255,255,.42)!important;
+ background-color:var(--glass-strong)!important;background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18))!important;
+ -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+ box-shadow:0 6px 6px rgba(0,0,0,.20),0 0 20px rgba(0,0,0,.10),inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.55)!important;
+ isolation:isolate;overflow:visible!important;}
+@supports (backdrop-filter:url("#nxLensFilter")){.chat-head,nav.tabbar{backdrop-filter:blur(4px) url("#nxLensFilter") saturate(120%) brightness(1.15)}}
+.chat-head::before,nav.tabbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.03) 46%,rgba(255,255,255,.12));
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.60)}
+.chat-head::after,nav.tabbar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+ background:radial-gradient(120% 100% at 16% 0%,rgba(255,255,255,.34),transparent 56%)}
+.chat-head>*,nav.tabbar>*{position:relative;z-index:1}
+.chat-head{margin:12px 12px 0}
+nav.tabbar{border-radius:999px!important}
+nav.tabbar .tab{border-radius:999px}
+nav.tabbar .tab.active{background:rgba(90,110,140,.22);box-shadow:inset 1px 1px 0 rgba(255,255,255,.55)}
+.composer{border-radius:32px!important;box-shadow:0 6px 6px rgba(0,0,0,.16),0 0 20px rgba(0,0,0,.08),inset 1px 1px 0 rgba(255,255,255,.65),inset 0 0 5px rgba(255,255,255,.45)!important}
+.topic-bar,.emoji-bar,.inline-hint,.audio-player,.toast{border-radius:999px!important}
+.glass,.glass-panel,.glass-sheet{border-radius:26px}
+@media(max-width:860px){nav.tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(max-width:640px){.chat-head{margin:8px 8px 0}nav.tabbar{left:8px;right:8px}}
+.card,.glass-card,.app-card,.dl-card,.stat-card,.cloud-card,.panel,[role="dialog"]{border-radius:26px}
+footer{border:none!important;box-shadow:none!important;background-image:none!important}
+header nav,.modal-header,.modal-head,.sheet-head,.side-head{background:transparent!important;background-image:none!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
 </head>
-<body><div class="nx-cosmo" aria-hidden="true"><i class="egg"></i><i class="eclipse"></i><i class="aurora"></i><i class="prism"></i><i class="dust"></i></div>
+<body>
+<svg id="nx-liquid-lens" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><filter id="nxLensFilter" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="nxNoise"/><feDisplacementMap in="SourceGraphic" in2="nxNoise" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<div class="nx-cosmo" aria-hidden="true"><i class="egg"></i><i class="eclipse"></i><i class="aurora"></i><i class="prism"></i><i class="dust"></i></div>
 <div class="aurora" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
 </div>
