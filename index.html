@@ -274,12 +274,13 @@ header nav,.modal-header,.modal-head,.sheet-head,.side-head{background:transpare
 <script src="app.js"></script>
 <!-- Liquid Glass web components — https://liquidglass.dev -->
 <style id="nx-lg-components-style">
-/* Nexiquar v2: componenti veri liquidglass.dev usati come da docs.
-   lg-button contiene SOLO l'etichetta (testo/icona), mai il pulsante
-   originale annidato: quello resta nascosto nel DOM per id/listener/form
-   e riceve il click inoltrato. Niente doppio vetro: gli strati CSS
-   precedenti (kit/buttons/bar) vengono rimossi in fase di iniezione. */
-:root{--lg-tint:rgb(255 255 255/.18);--lg-tint-strong:rgb(255 255 255/.78);--lg-indicator:rgb(255 255 255/.32)}
+/* Nexiquar v3: copia/incolla dai file lg-navbar/lg-button/lg-slider di
+   Mattia (stage data-lg-backdrop, --lg-surface:transparent) e dal video
+   erba: capsula compatta trasparente, testo bianco, indicatore vetro
+   bianco che scivola dietro la voce, CTA tinted dentro la barra.
+   lg-button contiene SOLO l'etichetta, mai il pulsante originale
+   annidato: quello resta nascosto per id/listener/form e riceve il
+   click inoltrato. Niente doppio vetro sotto la navbar. */
 lg-button,lg-navbar{--lg-surface:transparent}
 lg-button{display:inline-flex;vertical-align:middle;max-width:100%;flex:0 1 auto;min-width:0}
 lg-button.nx-lg-grow{flex:1 1 0}
@@ -288,11 +289,11 @@ lg-button>.lg-button__el{
   background:transparent!important;background-image:none!important;border:0!important;
   box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   transform:none!important;scale:1!important;margin:0!important;
-  padding:6px 18px!important;min-height:42px!important;height:auto!important;width:auto!important;
+  padding:0 20px!important;min-height:44px!important;height:auto!important;width:auto!important;
   max-width:100%;color:inherit!important;font:inherit!important;letter-spacing:inherit;
   white-space:normal!important;text-align:center;line-height:1.25!important;border-radius:999px}
 lg-button.nx-lg-block>.lg-button__el,lg-button.nx-lg-grow>.lg-button__el{width:100%!important}
-lg-button.nx-lg-icon>.lg-button__el{padding:6px 12px!important;min-width:42px}
+lg-button.nx-lg-icon>.lg-button__el{padding:0 14px!important;min-width:44px}
 lg-button.nx-lg-icon .lg-button__label{flex-direction:column;gap:4px}
 lg-button .lg-button__label>span:empty{display:block;width:20px;height:2px;background:currentColor;border-radius:2px}
 lg-button .lg-button__label{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;max-width:100%}
@@ -304,13 +305,47 @@ lg-button.nx-lg-flat .lg-surface__glass,lg-navbar.nx-lg-flat .lg-surface__glass{
 lg-button[data-nx-active="1"] .lg-surface__tint{background:color-mix(in srgb,var(--lg-accent) 55%,transparent)}
 lg-button:has(>.lg-button__el:disabled){opacity:.55}
 .nx-lg-hidden-orig{display:none!important}
-lg-navbar{vertical-align:middle;max-width:100%;color:inherit}
-lg-navbar>.nx-lg-navlink{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:inherit!important;transform:none!important}
-.nx-lg-nav-host{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.nx-lg-nav-host::before,.nx-lg-nav-host::after{display:none!important;content:none!important}
+/* Navbar come nel file/video: capsula scura trasparente su qualsiasi
+   sfondo, voci bianche 14px/36px, indicatore bianco .6 (default docs,
+   mai abbassato), copia dell'indicatore con testo scuro. */
+lg-navbar.nx-lg-navbar{vertical-align:middle;max-width:100%;color:#ffffff;
+  --lg-surface:transparent;--lg-on-glass:#ffffff;--lg-text:#111827;
+  --lg-tint:rgb(17 24 39/.30);--lg-indicator:rgb(255 255 255/.6);
+  overflow-x:auto;scrollbar-width:none}
+lg-navbar.nx-lg-navbar::-webkit-scrollbar{display:none}
+lg-navbar.nx-lg-navbar>a,lg-navbar.nx-lg-navbar>button{
+  height:36px!important;min-height:36px!important;width:auto!important;
+  padding:0 16px!important;margin:0!important;border-radius:18px!important;
+  background:transparent!important;background-image:none!important;border:0!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  color:#ffffff!important;font-size:14px!important;font-weight:500!important;
+  line-height:36px!important;transform:none!important;flex:none}
+lg-navbar.nx-lg-navbar>a svg,lg-navbar.nx-lg-navbar>button svg{width:18px;height:18px;flex:none}
+lg-navbar.nx-lg-navbar .lg-nav__copy>span{color:#111827!important;font-size:14px!important;font-weight:500!important}
+lg-navbar.nx-lg-navbar .lg-nav__copy>span svg{width:18px;height:18px}
+lg-navbar.nx-lg-navbar>lg-button{flex:none;margin-left:4px}
+lg-navbar.nx-lg-navbar>lg-button>.lg-button__el{min-height:36px!important;padding:0 18px!important;font-size:14px!important}
+/* Header/nav contenitore: niente barra vetro a tutta larghezza sotto,
+   resta solo la capsula lg-navbar (logo/azioni fuori, come nel video). */
+body .nx-lg-nav-host.nx-lg-nav-host,body .nx-lg-header-host.nx-lg-header-host{background:transparent!important;background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .nx-lg-nav-host::before,body .nx-lg-nav-host::after,body .nx-lg-header-host::before,body .nx-lg-header-host::after{display:none!important;content:none!important}
+/* Ricerca nelle topbar: pillola vetro scura come la navbar, non barra
+   bianca a tutta larghezza. */
+.nx-lg-search{background:rgb(17 24 39/.30)!important;border:1px solid rgb(255 255 255/.22)!important;
+  border-radius:999px!important;box-shadow:0 4px 12px rgb(0 0 0/.10);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);color:#ffffff!important}
+.nx-lg-search input{background:transparent!important;border:0!important;box-shadow:none!important;color:#ffffff!important}
+.nx-lg-search input::placeholder{color:rgb(255 255 255/.72)!important}
+.nx-lg-search svg{color:#ffffff!important}
+.nx-lg-on-dark .brand,.nx-lg-on-dark .brand-name,.nx-lg-on-dark .wordmark{color:#ffffff!important}
 lg-switch{display:inline-flex;vertical-align:middle;color:inherit;--lg-text:currentColor}
 lg-slider{vertical-align:middle;color:inherit;--lg-text:currentColor}
 lg-slider.nx-lg-slider{max-width:100%}
+@media (max-width:760px){
+  body header .nx-lg-nav-host.nx-lg-nav-host{
+    background:rgb(17 24 39/.55)!important;border-radius:24px!important;
+    -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+}
 @media (prefers-reduced-motion:reduce){lg-button,lg-navbar{transition:none!important}}
 </style>
 <script id="nx-lg-components">
@@ -498,55 +533,94 @@ function upgradeButtons(root){
 }
 function upgradeNavbars(root){
   if(convertedNavbars>=MAX_NAVBARS)return;
-  /* Solo veri gruppi di link di navigazione: niente header con logo+hamburger,
-     niente sidebar verticali, niente tabbar a icone (quelle restano pulsanti). */
-  var containers=qsa('nav, .nav-links, .navbar-links, .menu-links, .main-nav, .nav-bar, .navbar',root);
+  /* Navbar come file lg-navbar.html: anche DENTRO gli header (prima erano
+     esclusi e restava la barra grigia a tutta larghezza del video).
+     Voci = link/pulsanti veri del sito, aria-current sulla voce attiva,
+     ultima CTA come lg-button tinted dentro la capsula. */
+  var containers=qsa('nav, .nav-links, .navbar-links, .menu-links, .main-nav, .nav-bar, .navbar, .topnav, .nav-actions, .header-links, .nav-menu, .topbar-right, .header-actions, .top-actions',root);
   containers.forEach(function(box){
     if(convertedNavbars>=MAX_NAVBARS||box.dataset.nxLgNav||closest(box,'lg-navbar'))return;
-    if(/(tab|bottom|side|dock|footer|breadcrumb|pagination)/i.test(classOf(box)))return;
-    if(closest(box,'header,.topbar,.site-header,#app-header'))return; /* header gia' pillola vetro: niente navbar dentro, sarebbe doppio */
-    var links=qsa(':scope > a',box);
-    if(links.length<3){
+    if(/(tab|bottom|side|dock|footer|breadcrumb|pagination|dropdown|submenu)/i.test(classOf(box)))return;
+    if(closest(box,'footer,.footer'))return;
+    var items=qsa(':scope > a, :scope > button',box);
+    if(items.length<3){
       var ul=box.querySelector(':scope > ul, :scope > ol');
-      if(ul)links=qsa(':scope > li > a',ul);
+      if(ul)items=qsa(':scope > li > a, :scope > li > button',ul);
     }
-    if(links.length<3||links.length>10)return;
-    if(links.some(function(a){
+    /* es. Nexiquar-Official: link diretti + .nav-cta con le pill Store/Cloud */
+    qsa('.nav-cta > a, .nav-cta > button, .cta > a, .cta > button',box).forEach(function(a){
+      if(items.indexOf(a)<0)items.push(a);
+    });
+    if(items.length<3){
+      items=qsa('a, button',box).filter(function(a){
+        return !closest(a,'.dropdown,.submenu,ul ul')&&
+               !(a.parentElement&&closest(a.parentElement,'a,button'));
+      });
+    }
+    items=items.filter(function(a){
       var t=textOf(a);
-      return !t||t.length>26||a.querySelector('img,svg,div')||/(brand|logo)/i.test(classOf(a));
-    }))return;
+      if(a.querySelector('img,div,table'))return false;
+      if(/(brand|logo|avatar|menu-btn|hamburger)/i.test(classOf(a)))return false;
+      if(t&&t.length>26)return false;
+      if(!t&&!(a.getAttribute('aria-label')||a.title))return false; /* icone ok se etichettate */
+      return true;
+    });
+    if(items.length<3||items.length>10)return;
     try{
-      var cs=getComputedStyle(box),r=box.getBoundingClientRect();
-      if(cs.flexDirection==='column'||(r.height>r.width&&r.width>0))return;
-      if(cs.display==='none')return;
+      var cs=getComputedStyle(box);
+      if(cs.flexDirection==='column'&&closest(box,'header,.topbar,.site-header')===null)return;
     }catch(e){}
     box.dataset.nxLgNav='1';convertedNavbars++;
     var bar=document.createElement('lg-navbar');
     bar.className='nx-lg-navbar';
-    var dark=contextLuminance(box)<0.45;
-    if(!dark){bar.setAttribute('tone','light');bar.classList.add('nx-lg-flat');}
-    try{
-      var fg=parseRGB(getComputedStyle(links[0]).color);
-      bar.style.color=dark?((fg&&luminance(fg)>0.55)?getComputedStyle(links[0]).color:'#ffffff')
-                          :((fg&&luminance(fg)<0.5)?getComputedStyle(links[0]).color:'#111827');
-    }catch(e){bar.style.color=dark?'#ffffff':'#111827';}
-    var first=links[0],anchor=(first.parentElement&&first.parentElement.tagName==='LI')?first.parentElement.parentElement:first;
-    var marker=document.createComment('nx-lg-navbar');
-    anchor.parentNode.insertBefore(marker,anchor);
-    /* Link dentro PRIMA di inserire la barra nel DOM: se lg-navbar e' gia'
-       definita, l'inserimento la costruisce subito e deve trovare i link. */
-    links.forEach(function(a){
+    /* CTA finale (Accedi/Prova gratis/Store/Cloud...) come nel file:
+       lg-button tinted dentro la barra, originale nascosto fuori. */
+    var cta=null,last=items[items.length-1];
+    if(items.length>=4&&textOf(last)&&/(pill|cta|btn|primary|accent)/i.test(classOf(last))||
+       items.length>=4&&/^(accedi|prova gratis|registrati|iscriviti|ottieni|scarica|download|store|cloud)$/i.test(textOf(last))){
+      cta=last;items=items.slice(0,-1);
+    }
+    var hasCurrent=false;
+    items.forEach(function(a){
       a.classList.add('nx-lg-navlink');a.dataset.nxLgDone='1';
-      if(/\b(active|current|selected)\b/.test(a.className||'')||a.getAttribute('aria-current'))a.setAttribute('aria-current','page');
+      a.removeAttribute('slot');
+      if(/(active|current|selected)/.test(a.className||'')||a.getAttribute('aria-current')){
+        a.setAttribute('aria-current','page');hasCurrent=true;
+      }
       bar.appendChild(a);
     });
-    marker.parentNode.insertBefore(bar,marker);marker.remove();
-    if((anchor.tagName==='UL'||anchor.tagName==='OL')&&!textOf(anchor))anchor.remove();
-    /* Niente doppio vetro: il contenitore perde il suo sfondo, resta la navbar. */
+    if(!hasCurrent&&items[0])items[0].setAttribute('aria-current','page');
+    if(cta){
+      cta.dataset.nxLgDone='1';
+      var host=document.createElement('lg-button');
+      host.className='nx-lg-button';host.setAttribute('tone','tinted');
+      var href=cta.tagName==='A'?cta.getAttribute('href'):null;
+      if(href&&href!=='#'&&!/^javascript:/i.test(href)&&!cta.hasAttribute('onclick')){
+        host.setAttribute('href',href);
+        if(cta.getAttribute('target'))host.setAttribute('target',cta.getAttribute('target'));
+      }else{
+        host.addEventListener('click',function(ev){ev.preventDefault();cta.click();});
+      }
+      host.innerHTML=labelHTML(cta);
+      bar.appendChild(host);
+      cta.classList.add('nx-lg-hidden-orig');cta.setAttribute('aria-hidden','true');cta.tabIndex=-1;
+      box.appendChild(cta);
+    }
+    /* Barra dentro PRIMA dell'inserimento: lg-navbar si costruisce
+       all'inserimento e deve trovare voci+CTA gia' dentro. */
+    box.insertBefore(bar,box.firstChild);
     box.classList.add('nx-lg-nav-host');
-    var anc=box.parentElement;
-    if(anc&&/(header|topbar|site-header)/i.test(classOf(anc))&&textOf(anc)===textOf(bar))anc.classList.add('nx-lg-nav-host');
-    if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-navbar').then(function(){requestAnimationFrame(function(){if(bar.refresh)bar.refresh();});});
+    var head=closest(box,'header,.topbar,.site-header,#app-header');
+    if(head)head.classList.add('nx-lg-header-host');
+    qsa('.header-inner,.topbar-in,.wrap',head||box).forEach(function(n){
+      if(n.contains(bar))n.classList.add('nx-lg-header-host');
+    });
+    if(window.customElements&&customElements.whenDefined){
+      customElements.whenDefined('lg-navbar').then(function(){
+        requestAnimationFrame(function(){if(bar.refresh)bar.refresh();});
+        setTimeout(function(){if(bar.refresh)bar.refresh();},700);
+      });
+    }
   });
 }
 function labelTextFor(input){
@@ -633,9 +707,21 @@ function upgradeSliders(root){
     if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-slider').then(bind);else bind();
   });
 }
+function upgradeHeaders(root){
+  qsa('header.topbar, header.site-header, #app-header, .topbar',root).forEach(function(head){
+    var search=head.querySelector('.searchbar,.search-wrap,.search-box');
+    if(search||head.querySelector('lg-navbar')){
+      head.classList.add('nx-lg-header-host');
+      if(contextLuminance(head)<0.45)head.classList.add('nx-lg-on-dark');
+      qsa('.header-inner,.topbar-in',head).forEach(function(n){n.classList.add('nx-lg-header-host');});
+      if(search)search.classList.add('nx-lg-search');
+    }
+  });
+}
 function upgrade(root){
   root=root||document;
   try{upgradeNavbars(root);}catch(e){}
+  try{upgradeHeaders(root);}catch(e){}
   try{upgradeButtons(root);}catch(e){}
   try{upgradeSwitches(root);}catch(e){}
   try{upgradeSliders(root);}catch(e){}
