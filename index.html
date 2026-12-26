@@ -85,103 +85,6 @@ nav.tabbar .tab.active{background:rgba(90,110,140,.22);box-shadow:inset 1px 1px 
 footer{border:none!important;box-shadow:none!important;background-image:none!important}
 header nav,.modal-header,.modal-head,.sheet-head,.side-head{background:transparent!important;background-image:none!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
-<style id="nx-liquid-buttons">
-/* Pulsanti Liquid Glass copia/incolla da liquid-glass-funzionante.html:
-   --lg-bg-color rgba(255,255,255,0.25), --lg-highlight rgba(255,255,255,0.75),
-   radius 3rem, blur(4px), lente url(#lensFilter) saturate(120%) brightness(1.15) */
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)){
-border-radius:3rem!important;border:none!important;
-background-image:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25))!important;
--webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-box-shadow:0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1),inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75)!important;
-transition:all .4s cubic-bezier(.175,.885,.32,2.2)!important}
-@supports (backdrop-filter:url("#lensFilter")){
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)){backdrop-filter:blur(4px) url("#lensFilter") saturate(120%) brightness(1.15)}}
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):hover:not(:disabled){transform:scale(1.05)}
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):active:not(:disabled){transform:scale(.95)}
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):disabled{transform:none!important}
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.emoji-bar button,.emoji-grid button,.sticker-grid button{border-radius:14px!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}
-.emoji-bar button:hover,.emoji-grid button:hover,.sticker-grid button:hover,.emoji-bar button:active,.emoji-grid button:active,.sticker-grid button:active{transform:none!important}
-.btn.primary,.primary-chip,.send-btn,.play-round{background-color:var(--accent,#229ed9)!important}
-@media (prefers-reduced-motion:reduce){
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)){transition:none!important}
-:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):hover,:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):active{transform:none!important}}
-</style>
-<style id="nx-kit-liquid-glass">
-/* Kit Liquid Glass di Mattia (kit-liquid-glass.zip): valori esatti del kit.
-   Velo rgba(255,255,255,.25), speculare inset 1px 1px 0 + inset 0 0 5px
-   rgba(255,255,255,.75), blur(4px) pillole/bottoni/ricerca con lente SVG
-   url(#nxKitLens) saturate(120%) brightness(1.15), blur(8px) saturate(140%)
-   pannelli, raggio 999px pillole / 3rem dock / 24-26px card (rettangolari,
-   mai ovali), ombra 0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1),
-   jelly transform .4s cubic-bezier(.175,.885,.32,2.2).
-   Selettori mirati: niente body>*, niente geometria/footer, login e proxy
-   telegram-file intatti. Lo scale usa la proprieta' scale (si compone col
-   transform esistente invece di sovrascriverlo). */
-html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title),
-html :is(.searchbar,.search-bar,.search-box,.chat-searchbar,.nav-search,.search-wrap,.search-wrapper,.search-container,.rf-search),
-html :is(input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="tel"],input[type="url"],select,.input,.glass-input,.auth-input,.search-input,.find-input),
-html :is(.segmented,.segmented-control,.auth-tabs,.compose-tabs,.center-tabs,.switch){
-  border-radius:999px;
-  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1);
-  transition:transform .4s cubic-bezier(.175,.885,.32,2.2),scale .4s cubic-bezier(.175,.885,.32,2.2),box-shadow .3s ease,background-color .3s ease,filter .3s ease,opacity .3s ease}
-html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):not(.btn-primary):not(.btn-danger):not(.danger):not([class*="bg-"]),
-html :is(.searchbar,.search-bar,.search-box,.chat-searchbar,.nav-search,.search-wrap,.search-wrapper,.search-container,.rf-search),
-html :is(.segmented,.segmented-control,.auth-tabs,.compose-tabs,.center-tabs,.switch){
-  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10))}
-html header,html nav:not(.footer-links),html :is(.topbar,.site-header,.topnav,.meet-topbar){
-  border-radius:999px;
-  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
-  border:1px solid rgba(255,255,255,.28);
-  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10));
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
-html :is(.dock,.icon-dock,.tabbar,.glass-bar){
-  border-radius:3rem;
-  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
-  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
-  border:1px solid rgba(255,255,255,.28);
-  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10));
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
-html :is(.card,.glass-card,.app-card,.dl-card,.product-card,.prod-card,.brand-card,.link-card,.stat-card,.linux-card,.contact-card,.welcome-card,.auth-card,.sheet-card,.dk-style-card,.card-album,.card-wide),
-html :is(.panel,.glass-panel,.tool-panel,.pop-panel,.ai-panel,.comments-panel,.uploads-panel,.glass,.glass-inset,.modal-box,.glass-sheet,.bottom-sheet,.sheet-inner,.ctx-menu,.dropdown-menu,.popover,[role="dialog"]),
-html textarea{
-  -webkit-backdrop-filter:blur(8px) saturate(140%);
-  backdrop-filter:blur(8px) saturate(140%);
-  border:1px solid rgba(255,255,255,.28);
-  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.08));
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
-html :is(.card,.glass-card,.app-card,.dl-card,.product-card,.prod-card,.brand-card,.link-card,.stat-card,.linux-card,.contact-card,.welcome-card,.auth-card,.sheet-card,.dk-style-card,.card-album,.card-wide,.glass-inset){
-  border-radius:24px}
-html :is(.panel,.glass-panel,.tool-panel,.pop-panel,.ai-panel,.comments-panel,.uploads-panel,.glass,.modal-box,.glass-sheet,.ctx-menu,.dropdown-menu,.popover,[role="dialog"]),html textarea{
-  border-radius:26px}
-html :is(.toast,.kit-link){
-  border-radius:999px;
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
-html :is(.toast:not(.err):not(.error):not(.ok),.kit-link){
-  background-color:rgba(0,0,0,.4)}
-@media (hover:hover){
-  html :is(button,.btn,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):hover{scale:1.03}
-  html :is(.chip,.filter-chip,.pill,.icon-btn):hover{scale:1.05}}
-html :is(button,.btn,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):active{scale:.95}
-html :is(.chip,.filter-chip,.pill,.icon-btn):active{scale:.94}
-html :is(button,.btn,input,select,textarea):focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){
-  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,input,select){transition:none}
-  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,.icon-btn):hover,
-  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,.icon-btn):active{scale:none}}
-</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -369,130 +272,225 @@ html :is(button,.btn,input,select,textarea):focus-visible{outline:2px solid rgba
 
 <script src="config.js"></script>
 <script src="app.js"></script>
-<!-- Kit Liquid Glass: filtro lente SVG (una volta sola in pagina) -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
-  <filter id="nxKitLens" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
-    <feComponentTransfer in="SourceAlpha" result="alpha">
-      <feFuncA type="identity" />
-    </feComponentTransfer>
-    <feGaussianBlur in="alpha" stdDeviation="50" result="blur" />
-    <feDisplacementMap in="SourceGraphic" in2="blur" scale="50" xChannelSelector="A" yChannelSelector="A" />
-  </filter>
-</svg>
 <!-- Liquid Glass web components — https://liquidglass.dev -->
 <style id="nx-lg-components-style">
-/* Nexiquar: componenti veri liquidglass.dev (lg-navbar/lg-button/lg-switch/lg-slider/lg-panel/lg-lens).
-   Gli elementi originali restano nel DOM dentro i componenti: id, classi, listener,
-   onclick, form e riferimenti JS dei siti continuano a funzionare. */
-lg-button{display:inline-flex;vertical-align:middle}
-lg-navbar{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;max-width:100%;overflow-x:auto;scrollbar-width:none}
-lg-navbar::-webkit-scrollbar{display:none}
-lg-panel{display:block}
-lg-lens{display:block}
-lg-switch,lg-slider{display:inline-flex;vertical-align:middle}
+/* Nexiquar v2: componenti veri liquidglass.dev usati come da docs.
+   lg-button contiene SOLO l'etichetta (testo/icona), mai il pulsante
+   originale annidato: quello resta nascosto nel DOM per id/listener/form
+   e riceve il click inoltrato. Niente doppio vetro: gli strati CSS
+   precedenti (kit/buttons/bar) vengono rimossi in fase di iniezione. */
+:root{--lg-tint:rgb(255 255 255/.18);--lg-tint-strong:rgb(255 255 255/.78);--lg-indicator:rgb(255 255 255/.32)}
+lg-button,lg-navbar{--lg-surface:transparent}
+lg-button{display:inline-flex;vertical-align:middle;max-width:100%;flex:0 1 auto;min-width:0}
+lg-button.nx-lg-grow{flex:1 1 0}
 lg-button.nx-lg-block{display:flex;width:100%}
-lg-button.nx-lg-block>.lg-button__el{width:100%}
-lg-button.nx-lg-block .lg-button__label{width:100%;justify-content:center}
-lg-button.nx-lg-block .nx-lg-orig{width:100%}
-lg-button>.lg-button__el{padding:0;min-height:0}
-lg-button .lg-button__label{display:inline-flex;align-items:center;justify-content:center}
-.nx-lg-orig{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;scale:1!important;transition:none!important;margin:0!important}
-lg-button:has(.nx-lg-orig:disabled),lg-button:has(.nx-lg-orig[aria-disabled="true"]){opacity:.55}
-lg-button:has(.nx-lg-orig.active) .lg-surface__tint,lg-button:has(.nx-lg-orig.selected) .lg-surface__tint,
-lg-button:has(.nx-lg-orig[aria-selected="true"]) .lg-surface__tint,lg-button:has(.nx-lg-orig[aria-pressed="true"]) .lg-surface__tint{background:color-mix(in srgb,var(--lg-accent) 55%,transparent)}
-.nx-lg-nav-host{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-lg-navbar>.nx-lg-navlink{color:inherit}
-.nx-lg-panel-orig{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-lg-panel.nx-lg-panel{--lg-surface:transparent}
-lg-panel.nx-lg-panel>.lg-panel__body{padding:0}
-lg-lens.nx-lg-lens{touch-action:pan-y}
-lg-lens.nx-lg-lens .lg-lens__content{background:transparent}
-.nx-lg-hidden-orig{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;margin:0!important}
+lg-button>.lg-button__el{
+  background:transparent!important;background-image:none!important;border:0!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transform:none!important;scale:1!important;margin:0!important;
+  padding:6px 18px!important;min-height:42px!important;height:auto!important;width:auto!important;
+  max-width:100%;color:inherit!important;font:inherit!important;letter-spacing:inherit;
+  white-space:normal!important;text-align:center;line-height:1.25!important;border-radius:999px}
+lg-button.nx-lg-block>.lg-button__el,lg-button.nx-lg-grow>.lg-button__el{width:100%!important}
+lg-button.nx-lg-icon>.lg-button__el{padding:6px 12px!important;min-width:42px}
+lg-button.nx-lg-icon .lg-button__label{flex-direction:column;gap:4px}
+lg-button .lg-button__label>span:empty{display:block;width:20px;height:2px;background:currentColor;border-radius:2px}
+lg-button .lg-button__label{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;max-width:100%}
+lg-button .lg-button__label svg{width:20px;height:20px;flex:none;color:inherit}
+lg-button .lg-button__label img{max-height:22px;width:auto;flex:none}
+/* Su pannelli chiari la rifrazione backdrop rende angoli bianchi quadrati
+   (backdrop root dei pannelli glass): niente layer glass, resta tinta+ombra. */
+lg-button.nx-lg-flat .lg-surface__glass,lg-navbar.nx-lg-flat .lg-surface__glass{display:none!important}
+lg-button[data-nx-active="1"] .lg-surface__tint{background:color-mix(in srgb,var(--lg-accent) 55%,transparent)}
+lg-button:has(>.lg-button__el:disabled){opacity:.55}
+.nx-lg-hidden-orig{display:none!important}
+lg-navbar{vertical-align:middle;max-width:100%;color:inherit}
+lg-navbar>.nx-lg-navlink{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:inherit!important;transform:none!important}
+.nx-lg-nav-host{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nx-lg-nav-host::before,.nx-lg-nav-host::after{display:none!important;content:none!important}
+lg-switch{display:inline-flex;vertical-align:middle;color:inherit;--lg-text:currentColor}
+lg-slider{vertical-align:middle;color:inherit;--lg-text:currentColor}
 lg-slider.nx-lg-slider{max-width:100%}
-@media (prefers-reduced-motion:reduce){lg-button,lg-navbar,lg-panel,lg-lens{transition:none!important}}
+@media (prefers-reduced-motion:reduce){lg-button,lg-navbar{transition:none!important}}
 </style>
 <script id="nx-lg-components">
 (function(){
 'use strict';
 if(window.__nxLgComponents)return;window.__nxLgComponents=true;
-var MAX_BUTTONS=90,MAX_PANELS=12,MAX_NAVBARS=3,convertedButtons=0,convertedPanels=0,convertedNavbars=0,lensDone=false;
+var MAX_BUTTONS=90,MAX_NAVBARS=3,convertedButtons=0,convertedNavbars=0;
 function qsa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function closest(el,s){return el&&el.closest?el.closest(s):null;}
 function parseRGB(c){if(!c)return null;var m=String(c).match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);if(p.length<3)return null;return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
 function saturation(c){var mx=Math.max(c.r,c.g,c.b),mn=Math.min(c.r,c.g,c.b);return mx===0?0:(mx-mn)/mx;}
 function luminance(c){return(0.2126*c.r+0.7152*c.g+0.0722*c.b)/255;}
 function textOf(el){return(el.textContent||'').replace(/\s+/g,' ').trim();}
-function isCardLike(el){
-  var c=' '+(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className||'')+' ';
-  if(/ (piano|plan|card|tile|app-card|app-tile|tool-card|feature-card|glass-card) /.test(c))return true;
-  if(/-(card|tile)( |$)/.test(c)||/(^| )(card|tile)-/.test(c))return true;
+function classOf(el){return ' '+((el.className&&el.className.baseVal!==undefined)?el.className.baseVal:(el.className||''))+' ';}
+/* Luminosita' del contesto: primo antenato con sfondo opaco, poi body/html. */
+function contextLuminance(el){
+  /* Compone gli strati semitrasparenti (es. header velo bianco .38 su
+     sfondo scuro) finche' non trova uno sfondo opaco. */
+  var layers=[],n=el.parentElement,base=0.1;
+  while(n){
+    try{
+      var c=parseRGB(getComputedStyle(n).backgroundColor);
+      if(c&&c.a>0.03){
+        layers.push(c);
+        if(c.a>=0.92){base=luminance(c);break;}
+      }
+    }catch(e){}
+    if(n===document.documentElement)break;
+    n=n.parentElement;
+  }
+  var lum=base;
+  for(var i=layers.length-1;i>=0;i--)lum=layers[i].a*luminance(layers[i])+(1-layers[i].a)*lum;
+  return lum;
+}
+function isRowOrCard(el){
+  var c=classOf(el);
+  if(/(card|tile|piano|plan|row|item|chat-title|acc-item|act-item|swatch|emoji|key|brand|logo|avatar|fab|to-top|floating|profile|user|grp|set-row|menu-link|list|service|app-|tool|feature|product|contact|linux|sheet|drive|cloud-card|stat|welcome|auth-card)/i.test(c)){
+    if(/(tab|nav|chip|pill)/i.test(c)&&!/card|tile|row|brand|logo|avatar|fab/i.test(c))return false;
+    return true;
+  }
   return false;
 }
+function skipButton(el){
+  if(!el||el.dataset.nxLgDone||convertedButtons>=MAX_BUTTONS)return true;
+  if(closest(el,'lg-button,lg-navbar,lg-switch,lg-slider,lg-menu,lg-segmented,lg-dock,.nx-lg-nav-host'))return true;
+  if(el.hasAttribute&&el.hasAttribute('data-nx-no-lg'))return true;
+  if(isRowOrCard(el))return true;
+  if(el.tagName==='A'&&!/btn|button|cta|chip|pill/i.test(el.className||''))return true;
+  if(el.querySelector&&el.querySelector('a,button,input,textarea,select,div,table,ul,ol'))return true;
+  var txt=textOf(el);
+  if(txt.length>64)return true;
+  var parent=el.parentElement;
+  if(parent){
+    var sibs=parent.querySelectorAll(':scope > button, :scope > a');
+    if(sibs.length>20)return true; /* griglie emoji/tastiere: niente vetro su ognuna */
+    if(/(emoji|keyboard|tastiera|picker-grid|swatches)/i.test(classOf(parent)))return true;
+  }
+  try{
+    var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+    if(r.width>340||r.height>72)return true;
+    /* riga di menu a tutta larghezza con testo a sinistra: resta riga, non pillola */
+    if(parent&&r.width>0&&r.width>=parent.clientWidth*0.9&&txt.length>18&&
+       (cs.textAlign==='left'||cs.justifyContent==='flex-start'||cs.justifyContent==='space-between'))return true;
+    if(cs.display==='none'||r.width===0||r.height===0)return true; /* nascosti (gate login): surface creata da nascosta rende quadrati bianchi; li converte l'observer quando compaiono */
+  }catch(e){}
+  return false;
+}
+function labelHTML(el){
+  var clone=el.cloneNode(true);
+  qsa('[id]',clone).forEach(function(n){n.removeAttribute('id');});
+  qsa('.sr-only,.visually-hidden,.screen-reader-text,.fab-label',clone).forEach(function(n){n.remove();});
+  return clone.innerHTML;
+}
+function applyTone(el,host){
+  var label=(textOf(el)+' '+(el.className||'')+' '+(el.id||'')).toLowerCase();
+  var primary=/(primary|cta|accent|danger|elimina|delete|rimuovi|continua|salva|invia|accedi|registr|ottieni|download|scarica|prova gratis|iscriv|acquista|conferma|pubblica|send)/.test(label);
+  var cs=null,fg=null,accent=null;
+  try{
+    cs=getComputedStyle(el);fg=parseRGB(cs.color);
+    var bg=parseRGB(cs.backgroundColor),grad=(cs.backgroundImage||'').match(/rgba?\([^)]+\)/);
+    var col=bg&&bg.a>=0.5?bg:(grad?parseRGB(grad[0]):null);
+    if(col&&saturation(col)>0.28&&luminance(col)>0.06&&luminance(col)<0.9)accent=col;
+  }catch(e){}
+  var dark=contextLuminance(el)<0.45;
+  if(!dark)host.classList.add('nx-lg-flat');
+  if(accent){
+    host.style.setProperty('--lg-accent','rgb('+Math.round(accent.r)+','+Math.round(accent.g)+','+Math.round(accent.b)+')');
+    host.setAttribute('tone','tinted');
+    host.style.color=(fg&&luminance(fg)<0.35&&luminance(accent)>0.55)?'#111827':'#ffffff';
+  }else if(primary){
+    host.setAttribute('tone','tinted');host.style.color='#ffffff';
+  }else if(dark){
+    host.removeAttribute('tone'); /* clear: vetro scuro trasparente, testo chiaro */
+    host.style.color=(fg&&luminance(fg)>0.55)?cs.color:'#ffffff';
+  }else{
+    host.setAttribute('tone','light'); /* vetro bianco, testo scuro */
+    host.style.color=(fg&&luminance(fg)<0.5)?cs.color:'#111827';
+  }
+  if(cs){host.style.fontSize=cs.fontSize;host.style.fontWeight=cs.fontWeight;fontFamilyCopy(cs,host);}
+}
+function fontFamilyCopy(cs,host){try{host.style.fontFamily=cs.fontFamily;}catch(e){}}
 function transferLayout(el,host){
   try{
-    var cs=getComputedStyle(el),parent=el.parentElement,pcs=parent?getComputedStyle(parent):null;
+    var cs=getComputedStyle(el),parent=el.parentElement,pcs=parent?getComputedStyle(parent):null,r=el.getBoundingClientRect();
     if(cs.margin&&cs.margin!=='0px')host.style.margin=cs.margin;
     if(pcs&&(pcs.display.indexOf('flex')>-1||pcs.display.indexOf('grid')>-1)){
-      if(cs.flexGrow&&cs.flexGrow!=='0')host.style.flex=cs.flex;
+      if(cs.flexGrow&&cs.flexGrow!=='0'){host.classList.add('nx-lg-grow');}
       if(cs.order&&cs.order!=='0')host.style.order=cs.order;
       if(cs.alignSelf&&cs.alignSelf!=='auto')host.style.alignSelf=cs.alignSelf;
       if(cs.justifySelf&&cs.justifySelf!=='auto')host.style.justifySelf=cs.justifySelf;
+      if(cs.gridColumn&&cs.gridColumn!=='auto')host.style.gridColumn=cs.gridColumn;
     }
     if(cs.position==='absolute'||cs.position==='fixed'){
       host.style.position=cs.position;
       ['top','right','bottom','left'].forEach(function(k){if(cs[k]&&cs[k]!=='auto')host.style[k]=cs[k];});
       if(cs.zIndex&&cs.zIndex!=='auto')host.style.zIndex=cs.zIndex;
-      el.style.position='static';
     }
-    if(cs.display==='block'||cs.display==='flex'&&parent&&el.offsetWidth>0&&el.offsetWidth>=parent.clientWidth*0.92)host.classList.add('nx-lg-block');
+    var full=parent&&r.width>0&&r.width>=parent.clientWidth*0.92;
+    if(cs.width==='100%'||full||(cs.display==='block'&&full))host.classList.add('nx-lg-block');
+    if(!textOf(el))host.classList.add('nx-lg-icon');
   }catch(e){}
 }
-function toneFor(el,host){
-  var label=(textOf(el)+' '+(el.className||'')+' '+(el.id||'')+' '+(el.getAttribute&&el.getAttribute('aria-label')||'')).toLowerCase();
-  var primary=/(primary|cta|accent|danger|elimina|delete|rimuovi|continua|salva|invia|accedi|registr|ottieni|download|scarica|prova gratis|iscriv|acquista|conferma|ok$)/.test(label);
-  try{
-    var cs=getComputedStyle(el),bg=parseRGB(cs.backgroundColor),grad=(cs.backgroundImage||'').match(/rgba?\([^)]+\)/);
-    var col=bg&&bg.a>=0.5?bg:(grad?parseRGB(grad[0]):null);
-    if(col&&saturation(col)>0.25&&luminance(col)>0.08&&luminance(col)<0.92){
-      host.style.setProperty('--lg-accent','rgb('+Math.round(col.r)+','+Math.round(col.g)+','+Math.round(col.b)+')');
-      host.setAttribute('tone','tinted');return;
-    }
-    if(primary){host.setAttribute('tone','tinted');return;}
-    var fg=parseRGB(cs.color);
-    if(fg&&luminance(fg)<0.45)host.setAttribute('tone','light');
-  }catch(e){if(primary)host.setAttribute('tone','tinted');}
+function syncState(el,host){
+  var hidden=el.hidden||/(^|\s)hidden(\s|$)/.test(el.className||'')||(el.style&&el.style.display==='none');
+  host.style.display=hidden?'none':'';
+  if(el.disabled)host.setAttribute('disabled','');else host.removeAttribute('disabled');
+  var active=/\b(active|selected|current)\b/.test(el.className||'')||el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-pressed')==='true';
+  host.setAttribute('data-nx-active',active?'1':'0');
 }
 function upgradeButton(el){
-  if(!el||el.dataset.nxLgDone||convertedButtons>=MAX_BUTTONS)return;
-  if(closest(el,'lg-button,lg-navbar,lg-switch,lg-slider,lg-menu,lg-segmented,lg-dock'))return;
-  if(el.hasAttribute&&el.hasAttribute('data-nx-no-lg'))return;
-  if(isCardLike(el))return;
-  if(el.tagName==='A'&&!/btn|button|cta|chip|pill/i.test(el.className||''))return;
-  var r=el.getBoundingClientRect?el.getBoundingClientRect():null;
-  if(r&&r.height>96&&textOf(el).length>40)return; /* card grandi: restano rettangolari */
+  if(skipButton(el))return;
   el.dataset.nxLgDone='1';convertedButtons++;
   var host=document.createElement('lg-button');
   host.className='nx-lg-button';
-  toneFor(el,host);
+  var href=el.tagName==='A'?el.getAttribute('href'):null;
+  var realLink=href&&href!=='#'&&!/^javascript:/i.test(href)&&!el.hasAttribute('onclick');
+  if(realLink){
+    host.setAttribute('href',href);
+    if(el.getAttribute('target'))host.setAttribute('target',el.getAttribute('target'));
+  }
+  if(el.getAttribute&&el.getAttribute('aria-label'))host.setAttribute('aria-label',el.getAttribute('aria-label'));
+  if(el.title)host.title=el.title;
+  applyTone(el,host);
   transferLayout(el,host);
+  host.innerHTML=labelHTML(el);
   el.parentNode.insertBefore(host,el);
-  host.appendChild(el);
-  el.classList.add('nx-lg-orig');
+  el.classList.add('nx-lg-hidden-orig');
+  el.setAttribute('aria-hidden','true');el.tabIndex=-1;
+  syncState(el,host);
+  if(!realLink){
+    host.addEventListener('click',function(ev){
+      if(el.disabled)return;
+      ev.preventDefault();
+      el.click();
+    });
+  }
+  /* Il sito puo' cambiare testo/stato/visibilita' dell'originale: segui. */
+  try{
+    var mo=new MutationObserver(function(){
+      var html=labelHTML(el);
+      var lab=host.querySelector('.lg-button__label');
+      if(lab&&lab.innerHTML!==html)lab.innerHTML=html;
+      syncState(el,host);
+    });
+    mo.observe(el,{attributes:true,attributeFilter:['class','style','hidden','disabled','aria-selected','aria-pressed'],childList:true,subtree:true,characterData:true});
+  }catch(e){}
 }
 function upgradeButtons(root){
-  qsa('button, a.btn, a.button, a[class*="btn-"], a[class*="-btn"], input[type="submit"], input[type="button"]',root).forEach(function(el){
+  qsa('button, a.btn, a.button, a[class*="btn-"], a[class*="-btn"], a.cta, a.chip, a.pill, input[type="submit"], input[type="button"]',root).forEach(function(el){
     if(el.tagName==='INPUT'){
-      /* input submit/button: diventa lg-button con label, form/name/value preservati sul nuovo bottone */
       if(el.dataset.nxLgDone||convertedButtons>=MAX_BUTTONS||closest(el,'lg-button,lg-navbar'))return;
+      try{if(getComputedStyle(el).display==='none')return;}catch(e){}
       el.dataset.nxLgDone='1';convertedButtons++;
       var host=document.createElement('lg-button');host.className='nx-lg-button';
-      host.setAttribute('type','button'); /* il submit vero lo fa l'input originale via click() */
-      if(el.disabled)host.setAttribute('disabled','');
-      toneFor(el,host);transferLayout(el,host);
       host.textContent=el.value||el.getAttribute('aria-label')||'OK';
+      applyTone(el,host);transferLayout(el,host);
       el.parentNode.insertBefore(host,el);
       el.classList.add('nx-lg-hidden-orig');el.setAttribute('aria-hidden','true');el.tabIndex=-1;
-      host.addEventListener('click',function(){if(!el.disabled)el.click();});
+      syncState(el,host);
+      host.addEventListener('click',function(ev){if(!el.disabled){ev.preventDefault();el.click();}});
       return;
     }
     upgradeButton(el);
@@ -500,32 +498,55 @@ function upgradeButtons(root){
 }
 function upgradeNavbars(root){
   if(convertedNavbars>=MAX_NAVBARS)return;
-  var containers=qsa('nav, .navbar, .topbar, .site-header, .main-nav, .nav-bar, .nav-links, .menu-links, header',root);
+  /* Solo veri gruppi di link di navigazione: niente header con logo+hamburger,
+     niente sidebar verticali, niente tabbar a icone (quelle restano pulsanti). */
+  var containers=qsa('nav, .nav-links, .navbar-links, .menu-links, .main-nav, .nav-bar, .navbar',root);
   containers.forEach(function(box){
     if(convertedNavbars>=MAX_NAVBARS||box.dataset.nxLgNav||closest(box,'lg-navbar'))return;
-    var links=qsa(':scope > a, :scope > button',box).filter(function(a){return !isCardLike(a);});
-    if(links.length<2){
+    if(/(tab|bottom|side|dock|footer|breadcrumb|pagination)/i.test(classOf(box)))return;
+    if(closest(box,'header,.topbar,.site-header,#app-header'))return; /* header gia' pillola vetro: niente navbar dentro, sarebbe doppio */
+    var links=qsa(':scope > a',box);
+    if(links.length<3){
       var ul=box.querySelector(':scope > ul, :scope > ol');
-      if(ul){links=qsa(':scope > li > a, :scope > li > button',ul);}
+      if(ul)links=qsa(':scope > li > a',ul);
     }
-    if(links.length<2||links.length>12)return;
-    /* solo gruppi di navigazione veri: link corti, non griglie di app/card */
-    if(links.some(function(a){return textOf(a).length>34;}))return;
+    if(links.length<3||links.length>10)return;
+    if(links.some(function(a){
+      var t=textOf(a);
+      return !t||t.length>26||a.querySelector('img,svg,div')||/(brand|logo)/i.test(classOf(a));
+    }))return;
+    try{
+      var cs=getComputedStyle(box),r=box.getBoundingClientRect();
+      if(cs.flexDirection==='column'||(r.height>r.width&&r.width>0))return;
+      if(cs.display==='none')return;
+    }catch(e){}
     box.dataset.nxLgNav='1';convertedNavbars++;
     var bar=document.createElement('lg-navbar');
     bar.className='nx-lg-navbar';
-    try{var fg=parseRGB(getComputedStyle(links[0]).color);if(fg&&luminance(fg)<0.45)bar.setAttribute('tone','light');}catch(e){}
-    var first=links[0],anchor=first.parentElement&&first.parentElement.tagName==='LI'?first.parentElement.parentElement:first;
-    anchor.parentNode.insertBefore(bar,anchor);
+    var dark=contextLuminance(box)<0.45;
+    if(!dark){bar.setAttribute('tone','light');bar.classList.add('nx-lg-flat');}
+    try{
+      var fg=parseRGB(getComputedStyle(links[0]).color);
+      bar.style.color=dark?((fg&&luminance(fg)>0.55)?getComputedStyle(links[0]).color:'#ffffff')
+                          :((fg&&luminance(fg)<0.5)?getComputedStyle(links[0]).color:'#111827');
+    }catch(e){bar.style.color=dark?'#ffffff':'#111827';}
+    var first=links[0],anchor=(first.parentElement&&first.parentElement.tagName==='LI')?first.parentElement.parentElement:first;
+    var marker=document.createComment('nx-lg-navbar');
+    anchor.parentNode.insertBefore(marker,anchor);
+    /* Link dentro PRIMA di inserire la barra nel DOM: se lg-navbar e' gia'
+       definita, l'inserimento la costruisce subito e deve trovare i link. */
     links.forEach(function(a){
       a.classList.add('nx-lg-navlink');a.dataset.nxLgDone='1';
       if(/\b(active|current|selected)\b/.test(a.className||'')||a.getAttribute('aria-current'))a.setAttribute('aria-current','page');
       bar.appendChild(a);
     });
-    if(anchor.tagName==='UL'||anchor.tagName==='OL'){if(!textOf(anchor))anchor.remove();}
-    /* se il contenitore era solo la barra di link, niente doppio vetro squadrato sotto */
-    var rest=qsa(':scope > *',box).filter(function(n){return n!==bar&&textOf(n);});
-    if(box.tagName==='NAV'&&rest.length===0)box.classList.add('nx-lg-nav-host');
+    marker.parentNode.insertBefore(bar,marker);marker.remove();
+    if((anchor.tagName==='UL'||anchor.tagName==='OL')&&!textOf(anchor))anchor.remove();
+    /* Niente doppio vetro: il contenitore perde il suo sfondo, resta la navbar. */
+    box.classList.add('nx-lg-nav-host');
+    var anc=box.parentElement;
+    if(anc&&/(header|topbar|site-header)/i.test(classOf(anc))&&textOf(anc)===textOf(bar))anc.classList.add('nx-lg-nav-host');
+    if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-navbar').then(function(){requestAnimationFrame(function(){if(bar.refresh)bar.refresh();});});
   });
 }
 function labelTextFor(input){
@@ -549,7 +570,7 @@ function upgradeSwitches(root){
     if(input.checked)host.setAttribute('checked','');
     if(input.disabled)host.setAttribute('disabled','');
     var label=labelTextFor(input);
-    if(label)host.setAttribute('aria-label',label); /* il testo resta nella label originale, niente doppioni */
+    if(label)host.setAttribute('aria-label',label);
     input.parentNode.insertBefore(host,input);
     var syncing=false;
     function bind(){
@@ -583,7 +604,7 @@ function upgradeSliders(root){
     host.setAttribute('value',input.value);
     host.setAttribute('label',labelTextFor(input)||input.name||input.id||'Slider');
     if(input.disabled)host.setAttribute('disabled','');
-    try{var w=input.getBoundingClientRect().width;if(w>40)host.style.width=Math.round(w)+'px';else host.style.width='100%';}catch(e){host.style.width='100%';}
+    try{var w=input.getBoundingClientRect().width;host.style.width=(w>40?Math.round(w)+'px':'100%');}catch(e){host.style.width='100%';}
     input.parentNode.insertBefore(host,input);
     var syncing=false;
     function bind(){
@@ -604,7 +625,6 @@ function upgradeSliders(root){
           syncing=false;
         });
       });
-      /* il sito può impostare .value da JS (seek/volume): riallinea la lente */
       setInterval(function(){
         if(syncing||document.hidden)return;
         if(String(inner.value)!==String(input.value)){inner.value=input.value;host.setAttribute('value',input.value);}
@@ -613,59 +633,24 @@ function upgradeSliders(root){
     if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-slider').then(bind);else bind();
   });
 }
-function upgradePanels(root){
-  if(convertedPanels>=MAX_PANELS)return;
-  qsa('.panel, .modal-content, .dialog, .sheet, .popover, [class*="-panel"], [class*="panel-"]',root).forEach(function(el){
-    if(convertedPanels>=MAX_PANELS||el.dataset.nxLgPanel||closest(el,'lg-panel')||isCardLike(el))return;
-    try{
-      var cs=getComputedStyle(el);
-      if(cs.position==='fixed'||cs.position==='absolute')return; /* modali posizionate: bottoni lg dentro, pannello non spostato */
-      var r=el.getBoundingClientRect();
-      if(r.width>1100||r.height>900)return;
-    }catch(e){}
-    el.dataset.nxLgPanel='1';convertedPanels++;
-    var host=document.createElement('lg-panel');
-    host.className='nx-lg-panel';
-    try{var fg=parseRGB(getComputedStyle(el).color);if(fg&&luminance(fg)<0.45)host.setAttribute('tone','light');}catch(e){}
-    transferLayout(el,host);
-    el.parentNode.insertBefore(host,el);
-    host.appendChild(el);
-    el.classList.add('nx-lg-panel-orig');
-  });
-}
-function upgradeLens(){
-  if(lensDone)return;
-  var hero=document.querySelector('.hero, [class*="hero-"], [class*="-hero"]');
-  if(!hero||closest(hero,'lg-lens')||!hero.querySelector('h1, h2'))return;
-  if(hero.querySelector('form, nav, header, input, textarea, select'))return;
-  try{var r=hero.getBoundingClientRect();if(r.height<180||r.height>1000||r.width<300)return;}catch(e){return;}
-  lensDone=true;
-  var host=document.createElement('lg-lens');
-  host.className='nx-lg-lens';
-  host.setAttribute('width','260');host.setAttribute('height','150');
-  hero.parentNode.insertBefore(host,hero);
-  host.appendChild(hero);
-}
 function upgrade(root){
   root=root||document;
   try{upgradeNavbars(root);}catch(e){}
-  try{upgradePanels(root);}catch(e){}
   try{upgradeButtons(root);}catch(e){}
   try{upgradeSwitches(root);}catch(e){}
   try{upgradeSliders(root);}catch(e){}
-  try{upgradeLens();}catch(e){}
 }
 function start(){
   upgrade(document);
   var timer=null;
   var mo=new MutationObserver(function(muts){
     var added=false;
-    muts.forEach(function(m){if(m.addedNodes&&m.addedNodes.length)added=true;});
+    muts.forEach(function(m){if((m.addedNodes&&m.addedNodes.length)||m.type==='attributes')added=true;});
     if(!added)return;
     clearTimeout(timer);
     timer=setTimeout(function(){upgrade(document);},180);
   });
-  if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
