@@ -109,6 +109,79 @@ transition:all .4s cubic-bezier(.175,.885,.32,2.2)!important}
 :is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)){transition:none!important}
 :is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):hover,:is(button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.cta,.nav-cta,.icon-btn,.action-btn,.get-btn,.download-btn,.install-btn,.open-btn,.send-btn,.attach-btn,.side-btn,.tb-btn,.tab-btn,.chip,.filter-chip,.type-chip,.nav-btn,.btn-dl,.mb-dl-btn,.close-btn,.ctrl-btn,.car-btn,.extra-btn,.mp-btn,.fp-like-btn,.tool-btn,.dk-btn,.poi-btn,.control-btn,.toggle-btn,.btn-join,.btn-leave,.btn-auth,.btn-new,.auth-tab,.sb-item,.sb-pl,.sb-newpl,.side-item,.avatar-btn,.cam-btn,.nxdd-btn,.play-round,.primary-chip,.tool-icon):not(:is(.piano,.app-card,.card,.glass-card,.dl-card,.stat-card,.cloud-card,.service-card,.launcher-card,.mini-card,.glass-panel,.glass,.panel,.chat-title,.dialog-row,.sheet-item,.msg-row,.bubble,.act-item,.acc-item,.pick-row,.dk-asset,.dk-text-style,.dk-style-card,.asset-btn,.source-btn)):active{transform:none!important}}
 </style>
+<style id="nx-kit-liquid-glass">
+/* Kit Liquid Glass di Mattia (kit-liquid-glass.zip): valori esatti del kit.
+   Velo rgba(255,255,255,.25), speculare inset 1px 1px 0 + inset 0 0 5px
+   rgba(255,255,255,.75), blur(4px) pillole/bottoni/ricerca con lente SVG
+   url(#nxKitLens) saturate(120%) brightness(1.15), blur(8px) saturate(140%)
+   pannelli, raggio 999px pillole / 3rem dock / 24-26px card (rettangolari,
+   mai ovali), ombra 0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1),
+   jelly transform .4s cubic-bezier(.175,.885,.32,2.2).
+   Selettori mirati: niente body>*, niente geometria/footer, login e proxy
+   telegram-file intatti. Lo scale usa la proprieta' scale (si compone col
+   transform esistente invece di sovrascriverlo). */
+html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title),
+html :is(.searchbar,.search-bar,.search-box,.chat-searchbar,.nav-search,.search-wrap,.search-wrapper,.search-container,.rf-search),
+html :is(input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="tel"],input[type="url"],select,.input,.glass-input,.auth-input,.search-input,.find-input),
+html :is(.segmented,.segmented-control,.auth-tabs,.compose-tabs,.center-tabs,.switch){
+  border-radius:999px;
+  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1);
+  transition:transform .4s cubic-bezier(.175,.885,.32,2.2),scale .4s cubic-bezier(.175,.885,.32,2.2),box-shadow .3s ease,background-color .3s ease,filter .3s ease,opacity .3s ease}
+html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):not(.btn-primary):not(.btn-danger):not(.danger):not([class*="bg-"]),
+html :is(.searchbar,.search-bar,.search-box,.chat-searchbar,.nav-search,.search-wrap,.search-wrapper,.search-container,.rf-search),
+html :is(.segmented,.segmented-control,.auth-tabs,.compose-tabs,.center-tabs,.switch){
+  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10))}
+html header,html nav:not(.footer-links),html :is(.topbar,.site-header,.topnav,.meet-topbar){
+  border-radius:999px;
+  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
+  border:1px solid rgba(255,255,255,.28);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
+html :is(.dock,.icon-dock,.tabbar,.glass-bar){
+  border-radius:3rem;
+  -webkit-backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) saturate(120%) brightness(1.15);
+  backdrop-filter:blur(4px) url(#nxKitLens) saturate(120%) brightness(1.15);
+  border:1px solid rgba(255,255,255,.28);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.10));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
+html :is(.card,.glass-card,.app-card,.dl-card,.product-card,.prod-card,.brand-card,.link-card,.stat-card,.linux-card,.contact-card,.welcome-card,.auth-card,.sheet-card,.dk-style-card,.card-album,.card-wide),
+html :is(.panel,.glass-panel,.tool-panel,.pop-panel,.ai-panel,.comments-panel,.uploads-panel,.glass,.glass-inset,.modal-box,.glass-sheet,.bottom-sheet,.sheet-inner,.ctx-menu,.dropdown-menu,.popover,[role="dialog"]),
+html textarea{
+  -webkit-backdrop-filter:blur(8px) saturate(140%);
+  backdrop-filter:blur(8px) saturate(140%);
+  border:1px solid rgba(255,255,255,.28);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.08));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
+html :is(.card,.glass-card,.app-card,.dl-card,.product-card,.prod-card,.brand-card,.link-card,.stat-card,.linux-card,.contact-card,.welcome-card,.auth-card,.sheet-card,.dk-style-card,.card-album,.card-wide,.glass-inset){
+  border-radius:24px}
+html :is(.panel,.glass-panel,.tool-panel,.pop-panel,.ai-panel,.comments-panel,.uploads-panel,.glass,.modal-box,.glass-sheet,.ctx-menu,.dropdown-menu,.popover,[role="dialog"]),html textarea{
+  border-radius:26px}
+html :is(.toast,.kit-link){
+  border-radius:999px;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.75),inset 0 0 5px rgba(255,255,255,.75),0 6px 6px rgba(0,0,0,.2),0 0 20px rgba(0,0,0,.1)}
+html :is(.toast:not(.err):not(.error):not(.ok),.kit-link){
+  background-color:rgba(0,0,0,.4)}
+@media (hover:hover){
+  html :is(button,.btn,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):hover{scale:1.03}
+  html :is(.chip,.filter-chip,.pill,.icon-btn):hover{scale:1.05}}
+html :is(button,.btn,.tab-btn,.auth-tab,.ntab):not(.piano):not([class*="card"]):not([class*="tile"]):not([class*="row"]):not(.acc-item):not(.act-item):not(.chat-title):active{scale:.95}
+html :is(.chip,.filter-chip,.pill,.icon-btn):active{scale:.94}
+html :is(button,.btn,input,select,textarea):focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,input,select){transition:none}
+  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,.icon-btn):hover,
+  html :is(button,.btn,.chip,.filter-chip,.pill,.tab-btn,.auth-tab,.ntab,.icon-btn):active{scale:none}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -296,5 +369,15 @@ transition:all .4s cubic-bezier(.175,.885,.32,2.2)!important}
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<!-- Kit Liquid Glass: filtro lente SVG (una volta sola in pagina) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+  <filter id="nxKitLens" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+    <feComponentTransfer in="SourceAlpha" result="alpha">
+      <feFuncA type="identity" />
+    </feComponentTransfer>
+    <feGaussianBlur in="alpha" stdDeviation="50" result="blur" />
+    <feDisplacementMap in="SourceGraphic" in2="blur" scale="50" xChannelSelector="A" yChannelSelector="A" />
+  </filter>
+</svg>
 </body>
 </html>
