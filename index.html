@@ -379,5 +379,297 @@ html :is(button,.btn,input,select,textarea):focus-visible{outline:2px solid rgba
     <feDisplacementMap in="SourceGraphic" in2="blur" scale="50" xChannelSelector="A" yChannelSelector="A" />
   </filter>
 </svg>
+<!-- Liquid Glass web components — https://liquidglass.dev -->
+<style id="nx-lg-components-style">
+/* Nexiquar: componenti veri liquidglass.dev (lg-navbar/lg-button/lg-switch/lg-slider/lg-panel/lg-lens).
+   Gli elementi originali restano nel DOM dentro i componenti: id, classi, listener,
+   onclick, form e riferimenti JS dei siti continuano a funzionare. */
+lg-button{display:inline-flex;vertical-align:middle}
+lg-navbar{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;max-width:100%;overflow-x:auto;scrollbar-width:none}
+lg-navbar::-webkit-scrollbar{display:none}
+lg-panel{display:block}
+lg-lens{display:block}
+lg-switch,lg-slider{display:inline-flex;vertical-align:middle}
+lg-button.nx-lg-block{display:flex;width:100%}
+lg-button.nx-lg-block>.lg-button__el{width:100%}
+lg-button.nx-lg-block .lg-button__label{width:100%;justify-content:center}
+lg-button.nx-lg-block .nx-lg-orig{width:100%}
+lg-button>.lg-button__el{padding:0;min-height:0}
+lg-button .lg-button__label{display:inline-flex;align-items:center;justify-content:center}
+.nx-lg-orig{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;scale:1!important;transition:none!important;margin:0!important}
+lg-button:has(.nx-lg-orig:disabled),lg-button:has(.nx-lg-orig[aria-disabled="true"]){opacity:.55}
+lg-button:has(.nx-lg-orig.active) .lg-surface__tint,lg-button:has(.nx-lg-orig.selected) .lg-surface__tint,
+lg-button:has(.nx-lg-orig[aria-selected="true"]) .lg-surface__tint,lg-button:has(.nx-lg-orig[aria-pressed="true"]) .lg-surface__tint{background:color-mix(in srgb,var(--lg-accent) 55%,transparent)}
+.nx-lg-nav-host{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+lg-navbar>.nx-lg-navlink{color:inherit}
+.nx-lg-panel-orig{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+lg-panel.nx-lg-panel{--lg-surface:transparent}
+lg-panel.nx-lg-panel>.lg-panel__body{padding:0}
+lg-lens.nx-lg-lens{touch-action:pan-y}
+lg-lens.nx-lg-lens .lg-lens__content{background:transparent}
+.nx-lg-hidden-orig{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;margin:0!important}
+lg-slider.nx-lg-slider{max-width:100%}
+@media (prefers-reduced-motion:reduce){lg-button,lg-navbar,lg-panel,lg-lens{transition:none!important}}
+</style>
+<script id="nx-lg-components">
+(function(){
+'use strict';
+if(window.__nxLgComponents)return;window.__nxLgComponents=true;
+var MAX_BUTTONS=90,MAX_PANELS=12,MAX_NAVBARS=3,convertedButtons=0,convertedPanels=0,convertedNavbars=0,lensDone=false;
+function qsa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function closest(el,s){return el&&el.closest?el.closest(s):null;}
+function parseRGB(c){if(!c)return null;var m=String(c).match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);if(p.length<3)return null;return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
+function saturation(c){var mx=Math.max(c.r,c.g,c.b),mn=Math.min(c.r,c.g,c.b);return mx===0?0:(mx-mn)/mx;}
+function luminance(c){return(0.2126*c.r+0.7152*c.g+0.0722*c.b)/255;}
+function textOf(el){return(el.textContent||'').replace(/\s+/g,' ').trim();}
+function isCardLike(el){
+  var c=' '+(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className||'')+' ';
+  if(/ (piano|plan|card|tile|app-card|app-tile|tool-card|feature-card|glass-card) /.test(c))return true;
+  if(/-(card|tile)( |$)/.test(c)||/(^| )(card|tile)-/.test(c))return true;
+  return false;
+}
+function transferLayout(el,host){
+  try{
+    var cs=getComputedStyle(el),parent=el.parentElement,pcs=parent?getComputedStyle(parent):null;
+    if(cs.margin&&cs.margin!=='0px')host.style.margin=cs.margin;
+    if(pcs&&(pcs.display.indexOf('flex')>-1||pcs.display.indexOf('grid')>-1)){
+      if(cs.flexGrow&&cs.flexGrow!=='0')host.style.flex=cs.flex;
+      if(cs.order&&cs.order!=='0')host.style.order=cs.order;
+      if(cs.alignSelf&&cs.alignSelf!=='auto')host.style.alignSelf=cs.alignSelf;
+      if(cs.justifySelf&&cs.justifySelf!=='auto')host.style.justifySelf=cs.justifySelf;
+    }
+    if(cs.position==='absolute'||cs.position==='fixed'){
+      host.style.position=cs.position;
+      ['top','right','bottom','left'].forEach(function(k){if(cs[k]&&cs[k]!=='auto')host.style[k]=cs[k];});
+      if(cs.zIndex&&cs.zIndex!=='auto')host.style.zIndex=cs.zIndex;
+      el.style.position='static';
+    }
+    if(cs.display==='block'||cs.display==='flex'&&parent&&el.offsetWidth>0&&el.offsetWidth>=parent.clientWidth*0.92)host.classList.add('nx-lg-block');
+  }catch(e){}
+}
+function toneFor(el,host){
+  var label=(textOf(el)+' '+(el.className||'')+' '+(el.id||'')+' '+(el.getAttribute&&el.getAttribute('aria-label')||'')).toLowerCase();
+  var primary=/(primary|cta|accent|danger|elimina|delete|rimuovi|continua|salva|invia|accedi|registr|ottieni|download|scarica|prova gratis|iscriv|acquista|conferma|ok$)/.test(label);
+  try{
+    var cs=getComputedStyle(el),bg=parseRGB(cs.backgroundColor),grad=(cs.backgroundImage||'').match(/rgba?\([^)]+\)/);
+    var col=bg&&bg.a>=0.5?bg:(grad?parseRGB(grad[0]):null);
+    if(col&&saturation(col)>0.25&&luminance(col)>0.08&&luminance(col)<0.92){
+      host.style.setProperty('--lg-accent','rgb('+Math.round(col.r)+','+Math.round(col.g)+','+Math.round(col.b)+')');
+      host.setAttribute('tone','tinted');return;
+    }
+    if(primary){host.setAttribute('tone','tinted');return;}
+    var fg=parseRGB(cs.color);
+    if(fg&&luminance(fg)<0.45)host.setAttribute('tone','light');
+  }catch(e){if(primary)host.setAttribute('tone','tinted');}
+}
+function upgradeButton(el){
+  if(!el||el.dataset.nxLgDone||convertedButtons>=MAX_BUTTONS)return;
+  if(closest(el,'lg-button,lg-navbar,lg-switch,lg-slider,lg-menu,lg-segmented,lg-dock'))return;
+  if(el.hasAttribute&&el.hasAttribute('data-nx-no-lg'))return;
+  if(isCardLike(el))return;
+  if(el.tagName==='A'&&!/btn|button|cta|chip|pill/i.test(el.className||''))return;
+  var r=el.getBoundingClientRect?el.getBoundingClientRect():null;
+  if(r&&r.height>96&&textOf(el).length>40)return; /* card grandi: restano rettangolari */
+  el.dataset.nxLgDone='1';convertedButtons++;
+  var host=document.createElement('lg-button');
+  host.className='nx-lg-button';
+  toneFor(el,host);
+  transferLayout(el,host);
+  el.parentNode.insertBefore(host,el);
+  host.appendChild(el);
+  el.classList.add('nx-lg-orig');
+}
+function upgradeButtons(root){
+  qsa('button, a.btn, a.button, a[class*="btn-"], a[class*="-btn"], input[type="submit"], input[type="button"]',root).forEach(function(el){
+    if(el.tagName==='INPUT'){
+      /* input submit/button: diventa lg-button con label, form/name/value preservati sul nuovo bottone */
+      if(el.dataset.nxLgDone||convertedButtons>=MAX_BUTTONS||closest(el,'lg-button,lg-navbar'))return;
+      el.dataset.nxLgDone='1';convertedButtons++;
+      var host=document.createElement('lg-button');host.className='nx-lg-button';
+      host.setAttribute('type','button'); /* il submit vero lo fa l'input originale via click() */
+      if(el.disabled)host.setAttribute('disabled','');
+      toneFor(el,host);transferLayout(el,host);
+      host.textContent=el.value||el.getAttribute('aria-label')||'OK';
+      el.parentNode.insertBefore(host,el);
+      el.classList.add('nx-lg-hidden-orig');el.setAttribute('aria-hidden','true');el.tabIndex=-1;
+      host.addEventListener('click',function(){if(!el.disabled)el.click();});
+      return;
+    }
+    upgradeButton(el);
+  });
+}
+function upgradeNavbars(root){
+  if(convertedNavbars>=MAX_NAVBARS)return;
+  var containers=qsa('nav, .navbar, .topbar, .site-header, .main-nav, .nav-bar, .nav-links, .menu-links, header',root);
+  containers.forEach(function(box){
+    if(convertedNavbars>=MAX_NAVBARS||box.dataset.nxLgNav||closest(box,'lg-navbar'))return;
+    var links=qsa(':scope > a, :scope > button',box).filter(function(a){return !isCardLike(a);});
+    if(links.length<2){
+      var ul=box.querySelector(':scope > ul, :scope > ol');
+      if(ul){links=qsa(':scope > li > a, :scope > li > button',ul);}
+    }
+    if(links.length<2||links.length>12)return;
+    /* solo gruppi di navigazione veri: link corti, non griglie di app/card */
+    if(links.some(function(a){return textOf(a).length>34;}))return;
+    box.dataset.nxLgNav='1';convertedNavbars++;
+    var bar=document.createElement('lg-navbar');
+    bar.className='nx-lg-navbar';
+    try{var fg=parseRGB(getComputedStyle(links[0]).color);if(fg&&luminance(fg)<0.45)bar.setAttribute('tone','light');}catch(e){}
+    var first=links[0],anchor=first.parentElement&&first.parentElement.tagName==='LI'?first.parentElement.parentElement:first;
+    anchor.parentNode.insertBefore(bar,anchor);
+    links.forEach(function(a){
+      a.classList.add('nx-lg-navlink');a.dataset.nxLgDone='1';
+      if(/\b(active|current|selected)\b/.test(a.className||'')||a.getAttribute('aria-current'))a.setAttribute('aria-current','page');
+      bar.appendChild(a);
+    });
+    if(anchor.tagName==='UL'||anchor.tagName==='OL'){if(!textOf(anchor))anchor.remove();}
+    /* se il contenitore era solo la barra di link, niente doppio vetro squadrato sotto */
+    var rest=qsa(':scope > *',box).filter(function(n){return n!==bar&&textOf(n);});
+    if(box.tagName==='NAV'&&rest.length===0)box.classList.add('nx-lg-nav-host');
+  });
+}
+function labelTextFor(input){
+  var t=input.getAttribute('aria-label')||input.title||'';
+  if(!t&&input.id){var l=document.querySelector('label[for="'+CSS.escape(input.id)+'"]');if(l)t=textOf(l);}
+  if(!t){var p=closest(input,'label');if(p)t=textOf(p);}
+  return t;
+}
+function isSwitchLike(input){
+  if(input.getAttribute('role')==='switch')return true;
+  var s=((input.className||'')+' '+(input.id||'')+' '+(input.name||'')+' '+labelTextFor(input)).toLowerCase();
+  if(/(select|selezion|terms|termini|privacy|agree|accett|consenso|check-all|tutti)/.test(s))return false;
+  return /(switch|toggle|theme|tema|dark|notific|wifi|wi-fi|bluetooth|airdrop|modalit|aereo|focus|silenz|attiva|disattiva|on\/off)/.test(s);
+}
+function upgradeSwitches(root){
+  qsa('input[type="checkbox"]',root).forEach(function(input){
+    if(input.dataset.nxLgDone||closest(input,'lg-switch')||!isSwitchLike(input))return;
+    input.dataset.nxLgDone='1';
+    var host=document.createElement('lg-switch');
+    host.className='nx-lg-switch';
+    if(input.checked)host.setAttribute('checked','');
+    if(input.disabled)host.setAttribute('disabled','');
+    var label=labelTextFor(input);
+    if(label)host.setAttribute('aria-label',label); /* il testo resta nella label originale, niente doppioni */
+    input.parentNode.insertBefore(host,input);
+    var syncing=false;
+    function bind(){
+      var inner=host.querySelector('input[type="checkbox"]');if(!inner)return;
+      inner.removeAttribute('name');
+      input.classList.add('nx-lg-hidden-orig');input.setAttribute('aria-hidden','true');input.tabIndex=-1;
+      inner.checked=input.checked;host.toggleAttribute('checked',input.checked);
+      inner.addEventListener('change',function(){
+        if(syncing)return;syncing=true;
+        input.checked=inner.checked;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+        syncing=false;
+      });
+      input.addEventListener('change',function(){
+        if(syncing)return;syncing=true;
+        inner.checked=input.checked;host.toggleAttribute('checked',input.checked);
+        syncing=false;
+      });
+    }
+    if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-switch').then(bind);else bind();
+  });
+}
+function upgradeSliders(root){
+  qsa('input[type="range"]',root).forEach(function(input){
+    if(input.dataset.nxLgDone||closest(input,'lg-slider'))return;
+    input.dataset.nxLgDone='1';
+    var host=document.createElement('lg-slider');
+    host.className='nx-lg-slider';
+    ['min','max','step'].forEach(function(a){if(input.hasAttribute(a))host.setAttribute(a,input.getAttribute(a));});
+    host.setAttribute('value',input.value);
+    host.setAttribute('label',labelTextFor(input)||input.name||input.id||'Slider');
+    if(input.disabled)host.setAttribute('disabled','');
+    try{var w=input.getBoundingClientRect().width;if(w>40)host.style.width=Math.round(w)+'px';else host.style.width='100%';}catch(e){host.style.width='100%';}
+    input.parentNode.insertBefore(host,input);
+    var syncing=false;
+    function bind(){
+      var inner=host.querySelector('input[type="range"]');if(!inner)return;
+      inner.removeAttribute('name');
+      input.classList.add('nx-lg-hidden-orig');input.setAttribute('aria-hidden','true');input.tabIndex=-1;
+      inner.value=input.value;
+      ['input','change'].forEach(function(type){
+        inner.addEventListener(type,function(){
+          if(syncing)return;syncing=true;
+          input.value=inner.value;
+          input.dispatchEvent(new Event(type,{bubbles:true}));
+          syncing=false;
+        });
+        input.addEventListener(type,function(){
+          if(syncing)return;syncing=true;
+          inner.value=input.value;host.setAttribute('value',input.value);
+          syncing=false;
+        });
+      });
+      /* il sito può impostare .value da JS (seek/volume): riallinea la lente */
+      setInterval(function(){
+        if(syncing||document.hidden)return;
+        if(String(inner.value)!==String(input.value)){inner.value=input.value;host.setAttribute('value',input.value);}
+      },600);
+    }
+    if(window.customElements&&customElements.whenDefined)customElements.whenDefined('lg-slider').then(bind);else bind();
+  });
+}
+function upgradePanels(root){
+  if(convertedPanels>=MAX_PANELS)return;
+  qsa('.panel, .modal-content, .dialog, .sheet, .popover, [class*="-panel"], [class*="panel-"]',root).forEach(function(el){
+    if(convertedPanels>=MAX_PANELS||el.dataset.nxLgPanel||closest(el,'lg-panel')||isCardLike(el))return;
+    try{
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='absolute')return; /* modali posizionate: bottoni lg dentro, pannello non spostato */
+      var r=el.getBoundingClientRect();
+      if(r.width>1100||r.height>900)return;
+    }catch(e){}
+    el.dataset.nxLgPanel='1';convertedPanels++;
+    var host=document.createElement('lg-panel');
+    host.className='nx-lg-panel';
+    try{var fg=parseRGB(getComputedStyle(el).color);if(fg&&luminance(fg)<0.45)host.setAttribute('tone','light');}catch(e){}
+    transferLayout(el,host);
+    el.parentNode.insertBefore(host,el);
+    host.appendChild(el);
+    el.classList.add('nx-lg-panel-orig');
+  });
+}
+function upgradeLens(){
+  if(lensDone)return;
+  var hero=document.querySelector('.hero, [class*="hero-"], [class*="-hero"]');
+  if(!hero||closest(hero,'lg-lens')||!hero.querySelector('h1, h2'))return;
+  if(hero.querySelector('form, nav, header, input, textarea, select'))return;
+  try{var r=hero.getBoundingClientRect();if(r.height<180||r.height>1000||r.width<300)return;}catch(e){return;}
+  lensDone=true;
+  var host=document.createElement('lg-lens');
+  host.className='nx-lg-lens';
+  host.setAttribute('width','260');host.setAttribute('height','150');
+  hero.parentNode.insertBefore(host,hero);
+  host.appendChild(hero);
+}
+function upgrade(root){
+  root=root||document;
+  try{upgradeNavbars(root);}catch(e){}
+  try{upgradePanels(root);}catch(e){}
+  try{upgradeButtons(root);}catch(e){}
+  try{upgradeSwitches(root);}catch(e){}
+  try{upgradeSliders(root);}catch(e){}
+  try{upgradeLens();}catch(e){}
+}
+function start(){
+  upgrade(document);
+  var timer=null;
+  var mo=new MutationObserver(function(muts){
+    var added=false;
+    muts.forEach(function(m){if(m.addedNodes&&m.addedNodes.length)added=true;});
+    if(!added)return;
+    clearTimeout(timer);
+    timer=setTimeout(function(){upgrade(document);},180);
+  });
+  if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script type="module" src="https://liquidglass.dev/lib/components.js"></script>
 </body>
 </html>
